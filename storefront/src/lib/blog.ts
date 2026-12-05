@@ -40,6 +40,815 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "invisible-grill-disadvantages",
+    seoTitle: "Invisible Grill Disadvantages | Solution Sahab",
+    title: "Invisible Grill Disadvantages: An Honest Answer",
+    description: "The real disadvantages of invisible grills, from what they do not stop to cheap copies, and how to tell if they suit your balcony. Call 99711 43143.",
+    datePublished: "2026-11-29T06:30:00.000Z",
+    dateLabel: "29 November 2026",
+    image: {
+      src: ASSETS.PHOTOS.INVISIBLE_GRILLS.EVENING_BALCONY,
+      alt: "Apartment balcony with invisible grill cables in the evening light",
+    },
+    relatedProductSlug: "invisible-grills",
+    sections: [
+      {
+        heading: "Why an installer is writing about disadvantages",
+        paragraphs: [
+          "Most pages that sell invisible grills only list the benefits. People search for invisible grill disadvantages because they want the other side before they spend money on their balcony. That is a fair question, so here is the honest list from a team that fits [invisible grills](/invisible-grills) across Delhi NCR every week, with what to do about each point.",
+        ],
+      },
+      {
+        heading: "1. It is a safety barrier, not a locked door",
+        paragraphs: [
+          "An invisible grill is built to stop falls. Every installation comes with an emergency wire cutter, because in a fire the cables must be cut open quickly so nobody is trapped. That is a strength, but it also means the grill is not meant to replace a lockable door.",
+          "If an opening needs to lock, such as a main door, a ground-floor window or a terrace door, choose [aluminium security mesh](/aluminum-mesh-partition) instead. It is made as main-door double-locks, sliding balcony doors and window screens.",
+        ],
+      },
+      {
+        heading: "2. It does not stop mosquitoes, rain or dust",
+        paragraphs: [
+          "The cables sit 2 or 3 inches apart, so air, light, rain and insects pass through. That is why the balcony stays open and bright, but it also means a grill alone will not keep out mosquitoes or a monsoon shower.",
+        ],
+        items: [
+          "**For mosquitoes:** add [pleated mosquito mesh](/pleated-mesh) to the balcony door or window behind the grill",
+          "**For rain, wind and harsh sun:** an [automatic weather screen](/automatic-weather-screen) closes the balcony front when you need it",
+        ],
+      },
+      {
+        heading: "3. It will not seal out every bird",
+        paragraphs: [
+          "A 2-inch gap is small enough to stop a toddler or a pet, and the smooth cables give pigeons and monkeys nothing comfortable to grip on the railing. But a gap a child cannot pass is not a bird-proof seal. If pigeons nesting on your balcony is the main problem, read our comparison of an [invisible grill vs a pigeon net](/invisible-grill-vs-pigeon-net) first.",
+        ],
+      },
+      {
+        heading: "4. Cheap copies look exactly the same",
+        paragraphs: [
+          "From a few steps away, every invisible grill looks alike. The difference is in the steel, the cable thickness and the spacing, and you only find out years later. Before you accept any quote, ask for these in writing:",
+        ],
+        items: [
+          "**Steel grade:** AISI 316 marine-grade stainless steel, which contains about 2.5% molybdenum to resist rust in monsoon and smog",
+          "**Cable thickness:** 2.5 mm or 3 mm",
+          "**Spacing:** 2 inches (50 mm) where there are young children, 3 inches otherwise",
+          "**Strength:** each cable tensioned and tested for over 400 kgf",
+          "**Warranty:** a signed anti-rust warranty card. Ours is 5 years",
+          "**Emergency cutter:** handed over at installation",
+        ],
+      },
+      {
+        heading: "5. It needs a proper fitting, not a weekend job",
+        paragraphs: [
+          "The top and bottom tracks are fixed into the ceiling, floor or parapet, and every cable is tensioned to the right load. That needs laser measurement, the right tools and a solid surface to fix into. If a slab or parapet is cracked or hollow, our engineer will tell you at the site visit before any work is agreed.",
+        ],
+      },
+      {
+        heading: "6. It is not a clothes line",
+        paragraphs: [
+          "The cables are tensioned for safety. Hanging heavy pots, wet clothes or decorations on them is not what they are for. If the balcony is also your drying space, a [ceiling cloth hanger](/ceiling-cloth-hanger) keeps clothes up and out of the way.",
+        ],
+      },
+      {
+        heading: "What invisible grills do well",
+        paragraphs: [
+          "With those limits clear, here is what the grill is genuinely good at, which is why most high-rise families in Delhi NCR choose it over iron bars:",
+        ],
+        items: [
+          "**Fall safety:** 400 kgf per cable and child-safe 2-inch spacing on high floors",
+          "**An open view:** the cables let through about 98% of natural light and air",
+          "**No rust and no repainting:** AISI 316 steel with a 5-year anti-rust warranty",
+          "**Society approval:** most societies that ban iron cages on the facade allow invisible grills",
+          "**Fire safety:** cables can be cut open in an emergency, unlike a welded grill",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**Are invisible grills worth it?** If your main need is fall safety on a high floor without losing the view, yes. If you need a lockable barrier or mosquito protection, you need a different product or a combination.",
+          "**Can thieves cut invisible grills?** Marine-grade 316 cables take a proper cutting tool and effort, so they are a real deterrent. For an opening that must lock, use [aluminium security mesh](/aluminum-mesh-partition).",
+          "**Do invisible grills rust?** Genuine AISI 316 does not rust in normal Delhi NCR weather. Read [our honest answer on rust](/are-invisible-grills-rust-proof).",
+          "**How do I get a quote?** Call or WhatsApp **99711 43143** with balcony photos and rough width and height, or use the [contact page](/contact-us).",
+        ],
+      },
+      {
+        heading: "Talk to us before you decide",
+        paragraphs: [
+          "We would rather tell you an invisible grill is the wrong product than fit one that does not solve your problem. Call or WhatsApp **+91 99711 43143** or book a site visit through the [contact page](/contact-us). See finished balconies in the [gallery](/gallery).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "pleated-mesh-in-rohini",
+    title: "Pleated Mosquito Mesh in Rohini, Delhi",
+    description: "Pleated mosquito mesh for Rohini flats and builder floors: retractable screens for balcony doors and windows with a 5-year warranty. Call 99711 43143.",
+    datePublished: "2026-11-26T06:30:00.000Z",
+    dateLabel: "26 November 2026",
+    image: {
+      src: ASSETS.PHOTOS.PLEATED_MESH.WINDOW,
+      alt: "Pleated mosquito mesh fitted on a ground-floor window",
+    },
+    relatedProductSlug: "pleated-mesh",
+    sections: [
+      {
+        heading: "Mosquitoes in Rohini do not stop with the monsoon",
+        paragraphs: [
+          "Rohini is a mix of DDA flats, cooperative group housing societies and builder floors, with parks and green belts between the blocks. Mosquitoes stay active well after the rains, into October and November, which are exactly the weeks when the weather is pleasant and families want doors and windows open.",
+          "[Pleated mosquito mesh](/pleated-mesh) lets you do both: keep the balcony door open for air and keep mosquitoes, flies and lizards out. When you do not need it, the mesh folds away to the side.",
+        ],
+      },
+      {
+        heading: "What pleated mesh is",
+        paragraphs: [
+          "Pleated mesh is a retractable insect screen with a zigzag, accordion fold. It slides across the opening on high-tension German Kevlar guide cords and folds into a slim 40 mm aluminium jamb when pushed back.",
+        ],
+        items: [
+          "**Frame:** Jindal T6 6063 aluminium, powder-coated in Charcoal, Bronze or White",
+          "**Mesh:** PVC-coated polyester in an 18x16 weave that keeps mosquitoes out while letting air through",
+          "**Closing:** full-length magnetic latches that hold in a breeze",
+          "**Threshold:** a 3 mm bottom track, so nobody trips",
+          "**Warranty:** 5 years",
+        ],
+      },
+      {
+        heading: "Where it fits in Rohini homes",
+        paragraphs: [],
+        items: [
+          "**DDA flat balcony doors:** retrofitted on older aluminium or wooden frames without breaking masonry",
+          "**Builder floor French doors:** the mesh folds away fully, so the doorway stays clear",
+          "**Kitchen and bedroom windows:** fitted inside or outside the window reveal",
+          "**Main entrance doors:** the 3 mm track is safe for children and elderly family members",
+          "**Top-floor terraces:** centre-opening double shutters span openings up to 14 feet",
+        ],
+      },
+      {
+        heading: "Why families move on from velcro nets",
+        paragraphs: [
+          "Velcro nets and fixed wooden frames sag, collect dust and get in the way of curtains. A hinged screen door swings into the room. Pleated mesh slides across when you need it and disappears into the side jamb when you do not, so the room looks the same as before.",
+        ],
+      },
+      {
+        heading: "Cleaning in Delhi dust",
+        paragraphs: [
+          "Because the polyester is PVC-coated, dust sits on the surface rather than inside the fibres. A handheld vacuum with a soft brush nozzle, or a damp microfibre cloth, cleans it in a few minutes.",
+        ],
+      },
+      {
+        heading: "How we work in Rohini",
+        paragraphs: [
+          "Our head office is in **Nangloi, West Delhi**, so Rohini, Pitampura, Shalimar Bagh and Prashant Vihar are close by.",
+        ],
+        items: [
+          "**Share photos:** call or WhatsApp **+91 99711 43143** with photos of the doors and windows",
+          "**Site visit:** our technician brings frame colour swatches and mesh samples and takes laser measurements",
+          "**Written quote:** priced by the size of each opening, the frame colour and single or double shutter",
+          "**Fitting:** completed cleanly in a short time",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**Can pleated mesh be fitted to my existing UPVC sliding door?** Yes. The 40 mm profiles fit standard 2-track and 3-track UPVC and aluminium sliding doors without changing your shutters.",
+          "**Will it block air or make the room dark?** No. The weave has over 85% open area. See [our airflow test](/does-pleated-mesh-block-airflow-debunking-the-myth).",
+          "**Can my pet tear it?** The mesh is heat-pleated polyester reinforced with Kevlar cords, made to handle pets and balcony wind.",
+          "**Do you also fit in West Delhi?** Yes. See our post on [pleated mesh in Paschim Vihar](/pleated-mesh-in-paschim-vihar).",
+          "**How do I get a quote?** Call or WhatsApp **99711 43143** or use the [contact page](/contact-us).",
+        ],
+      },
+      {
+        heading: "Book a measurement in Rohini",
+        paragraphs: [
+          "Keep the doors open and the mosquitoes out. Call or WhatsApp **+91 99711 43143** or send your details through the [contact page](/contact-us). See finished work in the [gallery](/gallery).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "invisible-grill-for-windows",
+    seoTitle: "Invisible Grill for Windows | Solution Sahab",
+    title: "Invisible Grill for Windows: Safety With Air",
+    description: "Invisible grills for French, sliding and casement windows: child-safe 2-inch spacing, AISI 316 cables and a clear view. Delhi NCR. Call 99711 43143.",
+    datePublished: "2026-11-23T06:30:00.000Z",
+    dateLabel: "23 November 2026",
+    image: {
+      src: ASSETS.PHOTOS.INVISIBLE_GRILLS.WINDOW,
+      alt: "Window opening fitted with invisible grill cables",
+    },
+    relatedProductSlug: "invisible-grills",
+    sections: [
+      {
+        heading: "Windows need protection too",
+        paragraphs: [
+          "Most people think of grills for balconies, but in a high-rise flat the window is often the bigger worry. New towers have low sills and floor-to-ceiling French windows. A bed or sofa pushed against a window gives a child an easy step up. And the old box grill that was the usual answer blocks light, rusts and traps you inside in a fire.",
+          "An [invisible grill](/invisible-grills) secures the window with thin AISI 316 stainless steel cables, so you can keep it open for air without worrying about who is near it.",
+        ],
+      },
+      {
+        heading: "Windows we fit",
+        paragraphs: [],
+        items: [
+          "**French windows:** full-height glass in bedrooms and living rooms, the most common request in new towers",
+          "**Sliding windows:** 2-track and 3-track windows that you want to leave open",
+          "**Casement windows:** the grill is planned around how your shutters open, so they keep working",
+          "**Staircase and lobby windows:** in duplexes and independent houses",
+          "**Kitchen windows:** open for ventilation without an open drop",
+        ],
+      },
+      {
+        heading: "2-inch or 3-inch spacing",
+        paragraphs: [
+          "Spacing is the most important choice for a window. A **2-inch (50 mm) gap** stops toddlers from slipping through and stops toys and phones from falling out. It is the right choice for any home with young children or pets. A **3-inch gap** suits windows where small children are not a concern and you want the most open look.",
+        ],
+      },
+      {
+        heading: "The cable and the warranty",
+        paragraphs: [],
+        items: [
+          "**Steel:** AISI 316 marine-grade stainless steel with about 2.5% molybdenum, so it does not rust in monsoon rain or smog",
+          "**Thickness:** 2.5 mm or 3 mm cables",
+          "**Strength:** each cable tensioned and tested for over 400 kgf",
+          "**Finish:** a smooth nylon coating that protects small fingers",
+          "**Warranty:** a signed 5-year anti-rust warranty card",
+        ],
+      },
+      {
+        heading: "Safe in a fire",
+        paragraphs: [
+          "A welded window grill can trap a family inside. Invisible grill cables can be cut quickly with the emergency wire cutter we hand over with every installation, so the window remains an escape route.",
+        ],
+      },
+      {
+        heading: "Add mosquito mesh on the same window",
+        paragraphs: [
+          "The grill keeps people safe but lets insects through. If you want the window open in the evening, add [pleated mosquito mesh](/pleated-mesh) on the inside. The two work together: the mesh folds away by day and the grill stays in place all the time.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**Will a window grill make the room darker?** No. The cables let through about 98% of natural light and air.",
+          "**Will my society allow it?** Most societies across Gurugram, Noida and Delhi that ban iron grills allow invisible grills, because the outside of the building looks unchanged.",
+          "**Can you fit grills on balconies and windows together?** Yes. Many families do every opening in one visit. See [balcony safety for high-rise flats](/the-ultimate-guide-to-safety-in-your-high-rise-apartment).",
+          "**How long does fitting take?** After laser measurement and confirmation, fitting is done in a short time with dust-controlled tools.",
+          "**How do I get a quote?** Call or WhatsApp **99711 43143** with photos of each window, or use the [contact page](/contact-us).",
+        ],
+      },
+      {
+        heading: "Make every window safe to open",
+        paragraphs: [
+          "Call or WhatsApp **+91 99711 43143** or book a laser measurement through the [contact page](/contact-us). See window and balcony work in the [gallery](/gallery).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "honeycomb-blinds-for-winter",
+    title: "Honeycomb Blinds for Winter: Warmer Rooms",
+    description: "How honeycomb blinds help in a Delhi winter: air-cell insulation for glass doors, blackout or translucent fabric and the Duet mesh option. Call 99711 43143.",
+    datePublished: "2026-11-20T06:30:00.000Z",
+    dateLabel: "20 November 2026",
+    image: {
+      src: ASSETS.PHOTOS.HONEYCOMB.WOOD_FINISH,
+      alt: "Honeycomb blind with a wood-finish frame in a living room",
+    },
+    relatedProductSlug: "honeycomb-partition",
+    sections: [
+      {
+        heading: "Why winter rooms feel cold near the glass",
+        paragraphs: [
+          "New flats in Delhi NCR are built with large glass: sliding balcony doors, French windows and full-height panels. They look great and bring in winter sun by day, but after sunset the glass turns cold and the part of the room next to it feels it first. Thin curtains do little about it.",
+          "Honeycomb blinds, also called cellular shades, and sold by us as [honeycomb partitions](/honeycomb-partition), are made for exactly this kind of opening.",
+        ],
+      },
+      {
+        heading: "How the air cells work",
+        paragraphs: [
+          "The fabric is built from rows of hexagonal cells, like a honeycomb. Each cell traps a pocket of still air, and still air is a natural insulator. The cells resist the transfer of temperature between the glass and the room. In summer that keeps the heat out. In winter the same layer sits between your room and the cold glass.",
+          "A honeycomb blind is not a heater, but it helps the room hold the warmth you already have.",
+        ],
+      },
+      {
+        heading: "Translucent or blackout fabric",
+        paragraphs: [],
+        items: [
+          "**Translucent:** lets soft daylight through while keeping full privacy. Good for living rooms that want winter sun",
+          "**Blackout:** each cell is lined with a foil barrier, for a fully dark bedroom and the most heat reflection",
+        ],
+      },
+      {
+        heading: "Where to fit them this winter",
+        paragraphs: [],
+        items: [
+          "**Balcony sliding doors:** the largest glass in most flats",
+          "**Bedroom French windows:** blackout fabric for late mornings",
+          "**Living and dining dividers:** close off part of a large room so it is easier to keep warm, then fold it away into a 50 mm side stack",
+          "**Pooja rooms and alcoves:** a calm partition with no swinging door",
+          "**Offices and cabins:** privacy and softer sound without a solid wall",
+        ],
+      },
+      {
+        heading: "The Duet: mesh by day, blind by night",
+        paragraphs: [
+          "Mosquitoes are still around in early winter. The [Duet system](/duet-system-blog) puts a pleated insect mesh on one side and a honeycomb blind on the other, in one slim aluminium frame. Pull the mesh across for fresh air in the afternoon and the honeycomb across at night.",
+        ],
+      },
+      {
+        heading: "Easy to keep clean in smog season",
+        paragraphs: [
+          "The spunlace polyester fabric is anti-static and water-repellent, so dust does not work into the fibres. Use a vacuum with a soft brush nozzle on low suction, or a dry microfibre cloth.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**Are honeycomb blinds and honeycomb partitions the same thing?** They are the same cellular fabric. A blind covers a window or door, and a partition divides a room. We make both.",
+          "**Will it fit my existing door frame?** Yes. It is retrofitted onto existing frames, ceiling tracks or window reveals, spans up to 14 feet and runs on a 3 mm threshold track.",
+          "**Is it useful in summer too?** Yes. The same air cells keep radiant heat out of rooms with large glass, which can lower AC load by up to 25 to 30%.",
+          "**How do I get a quote?** Call or WhatsApp **99711 43143**. We bring fabric swatches to your home and give a written quote. Or use the [contact page](/contact-us).",
+        ],
+      },
+      {
+        heading: "Book a fabric visit",
+        paragraphs: [
+          "See and feel the fabrics at home before you decide. Call or WhatsApp **+91 99711 43143** or use the [contact page](/contact-us). More ideas: [honeycomb blinds for balconies and windows](/honeycomb-mesh-installation-delhi).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "invisible-grill-in-dwarka-delhi",
+    title: "Invisible Grill in Dwarka, Delhi for Flats",
+    description: "Invisible grills for Dwarka flats and society balconies: AISI 316 cables, child-safe 2-inch spacing and a 5-year anti-rust warranty. Call 99711 43143.",
+    datePublished: "2026-11-17T06:30:00.000Z",
+    dateLabel: "17 November 2026",
+    image: {
+      src: ASSETS.PHOTOS.INVISIBLE_GRILLS.FULL_HEIGHT,
+      alt: "Full-height apartment balcony secured with invisible grill cables",
+    },
+    relatedProductSlug: "invisible-grills",
+    sections: [
+      {
+        heading: "Dwarka balconies and the old iron grill",
+        paragraphs: [
+          "Dwarka in South-West Delhi is mostly cooperative group housing societies and DDA flats, spread across its numbered sectors. Many of these towers are now twenty years old or more, and so are their iron grills: rusted at the joints, repainted every few years and darkening rooms that were built for light and air.",
+          "Meanwhile, a new generation of families with small children lives on the upper floors. An [invisible grill](/invisible-grills) gives them a safe balcony without the cage. (Looking for Gurugram? See our post on [Dwarka Expressway](/invisible-grill-in-dwarka-expressway-gurgaon).)",
+        ],
+      },
+      {
+        heading: "What an invisible grill is",
+        paragraphs: [
+          "It is a row of thin AISI 316 marine-grade stainless steel cables, 2.5 mm or 3 mm thick, tensioned between aluminium tracks across the opening. Each cable is tested for over 400 kgf. From inside the flat the cables almost disappear, so the view and breeze stay as they are.",
+        ],
+      },
+      {
+        heading: "Why it suits Dwarka flats",
+        paragraphs: [],
+        items: [
+          "**No more rust:** 316 steel with about 2.5% molybdenum and a signed 5-year anti-rust warranty",
+          "**Child and pet safe:** a 2-inch (50 mm) gap stops toddlers slipping through and toys falling",
+          "**Society friendly:** the outside of the building looks unchanged, which is why most societies approve it",
+          "**Light and air:** about 98% of daylight and ventilation comes through",
+          "**Fire safe:** cables can be cut quickly with the emergency cutter we provide",
+        ],
+      },
+      {
+        heading: "Where we fit in Dwarka homes",
+        paragraphs: [],
+        items: [
+          "**Balconies** on every floor, including corner and wrap-around balconies",
+          "**French and sliding windows** in bedrooms and living rooms",
+          "**Duplex and penthouse stairwells** with open sides",
+          "**Top-floor terraces** where children play",
+        ],
+      },
+      {
+        heading: "How it works",
+        paragraphs: [],
+        items: [
+          "**Send photos:** call or WhatsApp **+91 99711 43143** with photos of each opening",
+          "**Laser measurement:** our engineer visits with wire and track samples",
+          "**Written quote:** priced per square foot, based on size, cable thickness, spacing and access",
+          "**Clean fitting:** done in a short time with dust-controlled tools",
+        ],
+      },
+      {
+        heading: "Areas we cover around Dwarka",
+        paragraphs: [
+          "Our head office in **Nangloi, West Delhi** keeps our team close to Dwarka's sectors, Palam, Uttam Nagar, Janakpuri, Vikaspuri and Najafgarh. We also have a branch near IGNOU in South Delhi and cover the whole of Delhi NCR.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**Can an invisible grill replace my old iron grill?** Yes. Our engineer checks the opening and plans the new grill to fit it at the site visit.",
+          "**Will my society allow it?** Most societies that do not allow new iron grills on the facade accept invisible grills, because they are barely visible from outside.",
+          "**Is it safe for toddlers?** Yes, with 2-inch spacing and 400 kgf cables. See [what balcony grills actually stop](/invisible-grills-for-balcony-safety-from-monkeys-and-theft-secure-your-home-with-solution-sahab).",
+          "**How much does it cost?** It is priced per square foot. See [what decides the price](/invisible-grill-price-per-sq-ft).",
+          "**How do I book?** Call or WhatsApp **99711 43143** or use the [contact page](/contact-us).",
+        ],
+      },
+      {
+        heading: "Book a visit in Dwarka",
+        paragraphs: [
+          "Swap the rusted cage for an open, safe balcony. Call or WhatsApp **+91 99711 43143** or book a laser measurement through the [contact page](/contact-us). See finished balconies in the [gallery](/gallery).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "pleated-mesh-door-for-balcony-price",
+    title: "Pleated Mesh Door for Balcony: Price Guide",
+    description: "What decides the price of a pleated mesh door for your balcony: size, single or double shutter and frame colour, plus how fitting works. Call 99711 43143.",
+    datePublished: "2026-11-14T06:30:00.000Z",
+    dateLabel: "14 November 2026",
+    image: {
+      src: ASSETS.PHOTOS.PLEATED_MESH.BALCONY,
+      alt: "Pleated mosquito mesh door across a balcony opening",
+    },
+    relatedProductSlug: "pleated-mesh",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "A [pleated mesh](/pleated-mesh) door is priced by the size of the opening. The cost depends on the width and height, whether you need a single shutter or a centre-opening double shutter, and the frame colour. Our technician measures each door on site and gives you a written quote before any work starts.",
+          "We do not quote one fixed number over the phone, because a 6-foot sliding door and a 14-foot terrace opening are very different jobs.",
+        ],
+      },
+      {
+        heading: "What changes the price",
+        paragraphs: [],
+        items: [
+          "**Width and height:** the bigger the opening, the more frame and mesh it needs",
+          "**Single or double shutter:** wide openings use a centre-opening double shutter, which spans up to 14 feet",
+          "**Frame colour:** powder-coated Charcoal, Bronze or White to match your UPVC, wooden or aluminium frames",
+          "**Number of openings:** doing all the doors and windows in one visit is simpler than one at a time",
+          "**Your existing frame:** the 40 mm profiles fit UPVC, aluminium and wooden frames, and the technician checks which fixing suits yours",
+        ],
+      },
+      {
+        heading: "Measure your balcony door before you call",
+        paragraphs: [
+          "You will get a faster answer if you send these with your photos:",
+        ],
+        items: [
+          "Width at the top, middle and bottom of the opening",
+          "Height on the left and the right side",
+          "The type of door: 2-track or 3-track sliding, French door or open archway",
+          "One photo from inside the room and one from the balcony",
+        ],
+      },
+      {
+        heading: "What you get for the price",
+        paragraphs: [],
+        items: [
+          "**Frame:** Jindal T6 6063 aluminium",
+          "**Mesh:** PVC-coated polyester in an 18x16 weave, heat-pleated so it holds its shape",
+          "**Guide cords:** high-tension German Kevlar for a smooth glide",
+          "**Closing:** full-length magnetic latches",
+          "**Threshold:** a 3 mm bottom track with nothing to trip on",
+          "**Warranty:** 5 years, after laser measurement and professional fitting",
+        ],
+      },
+      {
+        heading: "Cheaper options, and what they cost you later",
+        paragraphs: [
+          "Velcro nets cost little but sag, tear and collect dust within a season. Hinged screen doors swing into the room and collide with curtains and furniture. Low-grade pleated screens can lose their pleats and sag in the Delhi heat. Before you compare quotes, check the frame brand, the mesh coating and the warranty in writing.",
+        ],
+      },
+      {
+        heading: "Pleated or sliding mesh for a balcony?",
+        paragraphs: [
+          "If you use the balcony door all day, pleated mesh usually wins because it folds away completely. If the door also needs to lock, look at sliding security mesh instead. We compare both in [pleated mesh vs sliding mesh](/pleated-mesh-vs-sliding-mesh).",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**Is a pleated mesh door worth the price?** If the balcony door is open most of the day, yes. You get full mosquito protection without a net in the way, and it lasts.",
+          "**Can I fit it myself?** It is made to the exact size of your opening after laser measurement, and it needs correct fixing and cord tension, so we fit it ourselves.",
+          "**Does it block the breeze?** No. The weave is over 85% open. See [does pleated mesh block airflow](/does-pleated-mesh-block-airflow-debunking-the-myth).",
+          "**How do I get a quote?** Call or WhatsApp **99711 43143** with your measurements and photos, or use the [contact page](/contact-us).",
+        ],
+      },
+      {
+        heading: "Get a written quote",
+        paragraphs: [
+          "Send your balcony door size and photos to **+91 99711 43143** on WhatsApp, or book a measurement through the [contact page](/contact-us). See fitted balconies in the [gallery](/gallery).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "invisible-grill-vs-pigeon-net",
+    seoTitle: "Invisible Grill vs Pigeon Net | Solution Sahab",
+    title: "Invisible Grill vs Pigeon Net: Which to Pick",
+    description: "Invisible grill or pigeon net? What each is built for, where each works best on Delhi NCR balconies, and when you need both. Call 99711 43143.",
+    datePublished: "2026-11-11T06:30:00.000Z",
+    dateLabel: "11 November 2026",
+    image: {
+      src: ASSETS.PHOTOS.INVISIBLE_GRILLS.GREEN_VIEW,
+      alt: "Balcony with invisible grill cables and a green view beyond",
+    },
+    relatedProductSlug: "invisible-grills",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "A pigeon net is built to keep birds out. An [invisible grill](/invisible-grills) is built to keep people and pets safe from a fall. If pigeons are your only problem, a net is the tool for the job. If you have children or pets on a high floor and want the view, you need a grill. Many families on upper floors end up needing an answer to both.",
+        ],
+      },
+      {
+        heading: "Why the question comes up so often",
+        paragraphs: [
+          "Pigeons choose quiet places: a balcony that is used less, the AC ledge, a corner behind a planter. Once they nest, the droppings and noise follow. At the same time, families on high floors are looking for fall safety. The two products get confused because both are fitted across the balcony front, but they do very different jobs.",
+        ],
+      },
+      {
+        heading: "What a pigeon net does",
+        paragraphs: [],
+        items: [
+          "**Main job:** a fine net across the whole opening so birds cannot get in",
+          "**Strength:** it is not designed to hold the weight of a child leaning on it",
+          "**Look:** a fine net is visible across the view",
+          "**Life:** a net fixed outdoors is exposed to Delhi sun and dust all year, so check how long the material is meant to last",
+        ],
+      },
+      {
+        heading: "What an invisible grill does",
+        paragraphs: [],
+        items: [
+          "**Main job:** fall safety for children, pets and dropped objects",
+          "**Strength:** each AISI 316 stainless steel cable is tested for over 400 kgf",
+          "**Spacing:** 2 inches (50 mm) for homes with toddlers, or 3 inches",
+          "**Look:** the cables almost disappear and about 98% of light and air comes through",
+          "**Life:** marine-grade steel with a signed 5-year anti-rust warranty",
+          "**Birds:** smooth cables give pigeons and monkeys nothing comfortable to perch on or grip, but the gap is not a bird-proof seal",
+        ],
+      },
+      {
+        heading: "Which one for your balcony",
+        paragraphs: [],
+        items: [
+          "**Pigeons nesting, no small children:** a pigeon net",
+          "**Children or pets on a high floor:** an invisible grill",
+          "**Both problems on the same balcony:** a grill for safety, with a bird net added where pigeons land, such as the AC ledge",
+          "**Rooftops with monkeys and pigeons:** an invisible grill on the parapet. See our [rooftop grills post](/invisible-grill-for-rooftop-in-delhi-ncr-or-rooftop-safety-grill-by-solution-sahab)",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**Can an invisible grill stop pigeons completely?** No, and anyone who promises that is overselling it. It discourages perching but is designed for fall safety.",
+          "**Is a pigeon net safe for children?** It is not built to take a child's weight, so do not rely on it for fall safety.",
+          "**Does an invisible grill block the view like a net?** No. That is the main reason families choose it.",
+          "**What are the downsides of invisible grills?** We list them honestly in [invisible grill disadvantages](/invisible-grill-disadvantages).",
+          "**How do I get a quote?** Call or WhatsApp **99711 43143** with balcony photos, or use the [contact page](/contact-us).",
+        ],
+      },
+      {
+        heading: "Not sure which you need?",
+        paragraphs: [
+          "Send us photos of your balcony and tell us what the problem is. We will tell you honestly whether a grill is the right answer. Call or WhatsApp **+91 99711 43143** or use the [contact page](/contact-us).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "invisible-grill-vs-normal-grill",
+    seoTitle: "Invisible Grill vs Normal Grill | Solution Sahab",
+    title: "Invisible Grill vs Normal Grill: Which Is Better",
+    description: "Invisible grill vs normal iron or MS grill: strength, rust, view, fire safety, society rules and cost over time, compared plainly. Call 99711 43143.",
+    datePublished: "2026-11-08T06:30:00.000Z",
+    dateLabel: "8 November 2026",
+    image: {
+      src: ASSETS.PHOTOS.INVISIBLE_GRILLS.FACADE,
+      alt: "Apartment facade with balconies fitted with invisible grills",
+    },
+    relatedProductSlug: "invisible-grills",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "For a flat on a high floor, where the view, daylight and society rules matter, an [invisible grill](/invisible-grills) is the better choice. A normal welded grill is a rigid, fixed barrier. If what you really want is a heavy lockable barrier on a ground-floor door or window, look at [aluminium security mesh](/aluminum-mesh-partition) rather than either grill.",
+        ],
+      },
+      {
+        heading: "What a normal grill is",
+        paragraphs: [
+          "A normal grill is made of mild steel (MS) or iron bars, welded into a frame and painted. It has been the standard in Indian homes for decades.",
+        ],
+      },
+      {
+        heading: "Side by side",
+        paragraphs: [],
+        items: [
+          "**Strength:** an MS grill is rigid. An invisible grill uses AISI 316 cables each tested for over 400 kgf, spaced 2 inches apart for children",
+          "**Rust:** MS rusts every monsoon, chips and stains the floor. 316 steel contains about 2.5% molybdenum and comes with a 5-year anti-rust warranty",
+          "**Upkeep:** MS needs scraping and repainting every few years. Invisible grill cables just need a wipe",
+          "**View and light:** an MS grill turns the balcony into a cage. Invisible grills let through about 98% of light and air",
+          "**Fire safety:** a welded grill can trap people inside. Invisible grill cables can be cut quickly with the emergency cutter we provide",
+          "**Society rules:** many societies in Gurugram, Noida and Delhi ban iron cages on the facade but allow invisible grills",
+        ],
+      },
+      {
+        heading: "Cost: day one and over the years",
+        paragraphs: [
+          "A basic welded grill can cost less to make on day one. Over the years, add the repainting, the rust repairs and the stained floors, and the gap closes. An invisible grill is priced per square foot of opening, and the rate depends on cable thickness, spacing, track finish and access. We explain it in [what decides the invisible grill price](/invisible-grill-price-per-sq-ft).",
+        ],
+      },
+      {
+        heading: "When a normal grill still makes sense",
+        paragraphs: [
+          "Being fair: a welded grill is a fixed, rigid frame, and some people want that look or that feel on a low-floor window. If that is you, compare it with [aluminium security mesh](/aluminum-mesh-partition), which gives a lockable, heavy-duty barrier that also keeps out insects.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**Can I replace my iron grill with an invisible grill?** Yes. Our engineer checks the opening at the site visit and plans the new grill to fit it.",
+          "**Is an invisible grill as strong as an iron grill?** For fall safety, yes: each cable is tested for over 400 kgf and the spacing stops children slipping through.",
+          "**Does an invisible grill rust?** Genuine AISI 316 does not rust in normal Delhi NCR weather. See [do invisible grills rust](/are-invisible-grills-rust-proof).",
+          "**What are the downsides?** Read our honest list of [invisible grill disadvantages](/invisible-grill-disadvantages).",
+          "**How do I get a quote?** Call or WhatsApp **99711 43143**, or use the [contact page](/contact-us).",
+        ],
+      },
+      {
+        heading: "Ready to lose the cage?",
+        paragraphs: [
+          "Call or WhatsApp **+91 99711 43143** or book a laser measurement through the [contact page](/contact-us). See real balconies in the [gallery](/gallery).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "pleated-mesh-vs-sliding-mesh",
+    seoTitle: "Pleated Mesh vs Sliding Mesh | Solution Sahab",
+    title: "Pleated Mesh vs Sliding Mesh: Which Suits You",
+    description: "Pleated mesh vs sliding mesh for doors and windows: how each opens, space, wide openings, cleaning and security, compared plainly. Call 99711 43143.",
+    datePublished: "2026-11-05T06:30:00.000Z",
+    dateLabel: "5 November 2026",
+    image: {
+      src: ASSETS.PHOTOS.PLEATED_MESH.HERO,
+      alt: "Pleated mosquito mesh fitted on an apartment facade",
+    },
+    relatedProductSlug: "pleated-mesh",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "[Pleated mesh](/pleated-mesh) folds away into a slim side jamb, so it suits doors you walk through all day and wide openings. Sliding mesh is a rigid framed shutter on its own track, so it suits openings where you want a sturdier panel, and in its security form, a door that locks.",
+        ],
+      },
+      {
+        heading: "How each one works",
+        paragraphs: [],
+        items: [
+          "**Pleated mesh:** an accordion-folded mesh that slides across on German Kevlar guide cords and folds into a 40 mm aluminium jamb when pushed back",
+          "**Sliding mesh:** a mesh panel in a rigid frame that slides sideways on a track, parking over part of the opening when open",
+        ],
+      },
+      {
+        heading: "Compared point by point",
+        paragraphs: [],
+        items: [
+          "**Space when open:** pleated mesh disappears into the jamb and leaves the full opening clear. A sliding panel always covers part of the opening as it parks",
+          "**Threshold:** pleated mesh runs on a 3 mm bottom track that nobody trips on. A sliding shutter needs a deeper track of its own",
+          "**Wide openings:** pleated mesh comes in centre-opening double shutters up to 14 feet. Sliding mesh needs more panels as the opening grows",
+          "**Security:** pleated mesh is an insect screen. For a lockable, heavy-duty door, choose sliding [aluminium security mesh](/aluminum-mesh-partition)",
+          "**Cleaning:** PVC-coated pleated mesh cleans with a soft vacuum brush or damp cloth. Sliding frames need their tracks kept clear of dust",
+          "**Look:** pleated mesh is barely visible when folded. A sliding panel stays on view",
+        ],
+      },
+      {
+        heading: "Which one for which opening",
+        paragraphs: [],
+        items: [
+          "**Balcony sliding glass door you use all day:** pleated mesh",
+          "**French doors and wide terraces:** pleated mesh, double shutter",
+          "**Bedroom and kitchen windows:** pleated mesh, or roller mesh for compact windows",
+          "**Main door or ground-floor door that must lock:** sliding or hinged aluminium security mesh",
+          "**Doors used by elderly family members:** pleated mesh, for the 3 mm threshold",
+        ],
+      },
+      {
+        heading: "What about roller mesh?",
+        paragraphs: [
+          "Roller mesh is a third option: a retractable screen that winds into a discreet housing when not in use. It saves space and suits compact windows and doors. We fit pleated, roller and barrier-free mesh, so we can suggest the right one for each opening at the site visit.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**Is pleated mesh as strong as sliding mesh?** Pleated mesh is tear-resistant and reinforced with Kevlar cords, but it is an insect screen. If you need security, choose aluminium security mesh.",
+          "**Can pleated mesh go on my existing sliding door?** Yes. It mounts alongside 2-track and 3-track UPVC and aluminium sliding doors without changing your shutters.",
+          "**Does pleated mesh block the breeze?** No. See [our airflow test](/does-pleated-mesh-block-airflow-debunking-the-myth).",
+          "**What does a pleated mesh door cost?** It is priced by size. See our [pleated mesh door price guide](/pleated-mesh-door-for-balcony-price).",
+          "**How do I get a quote?** Call or WhatsApp **99711 43143**, or use the [contact page](/contact-us).",
+        ],
+      },
+      {
+        heading: "Get the right screen for each opening",
+        paragraphs: [
+          "Our technician brings samples of each type to your home. Call or WhatsApp **+91 99711 43143** or use the [contact page](/contact-us). See fitted screens in the [gallery](/gallery).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "invisible-grill-price-per-sq-ft",
+    seoTitle: "Invisible Grill Price per Sq Ft | Solution Sahab",
+    title: "Invisible Grill Price per Sq Ft: What Decides It",
+    description: "What decides the invisible grill price per sq ft in Delhi NCR: cable thickness, spacing, track finish, size and access, and how to get a written quote.",
+    datePublished: "2026-11-02T06:30:00.000Z",
+    dateLabel: "2 November 2026",
+    image: {
+      src: ASSETS.PHOTOS.INVISIBLE_GRILLS.CABLE_CLOSEUP,
+      alt: "Close-up of stainless steel invisible grill cables",
+    },
+    relatedProductSlug: "invisible-grills",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "[Invisible grills](/invisible-grills) are priced per square foot of the opening you want covered. The rate depends on the cable thickness (2.5 mm or 3 mm), the spacing (2-inch child-safe or 3-inch), the track finish and how easy the opening is to reach. Our engineer measures on site and gives you a written quote before any work starts.",
+        ],
+      },
+      {
+        heading: "How to work out your area",
+        paragraphs: [
+          "Measure the width of the opening and the height you want covered, both in feet, and multiply them. For example, a balcony front 10 feet wide with 5 feet from the railing to the ceiling is about 50 sq ft. Add any side openings the same way. This gives you a rough area to start with. The final figure comes from our laser measurement.",
+        ],
+      },
+      {
+        heading: "What changes the rate per sq ft",
+        paragraphs: [],
+        items: [
+          "**Cable thickness:** 2.5 mm or 3 mm AISI 316 stainless steel",
+          "**Spacing:** a 2-inch (50 mm) gap uses more cable than a 3-inch gap, and it is the right choice for toddlers and pets",
+          "**Track finish:** the aluminium top and bottom tracks come in different finishes",
+          "**Access:** a balcony you can reach from inside is simpler than a high outer face or a curved, wrap-around front",
+          "**Size and number of openings:** the total area, and whether we are doing one balcony or the whole flat",
+        ],
+      },
+      {
+        heading: "What your quote should include",
+        paragraphs: [],
+        items: [
+          "A laser measurement visit with wire and track samples",
+          "AISI 316 marine-grade stainless steel cables, each tested for over 400 kgf",
+          "Aluminium top and bottom tracks",
+          "Clean fitting with dust-controlled tools",
+          "An emergency wire cutter for fire safety",
+          "A signed 5-year anti-rust warranty card",
+        ],
+      },
+      {
+        heading: "Why some quotes look much cheaper",
+        paragraphs: [
+          "Every invisible grill looks the same on the day it is fitted. A low quote usually saves money on something you cannot see. Ask any installer to put these in writing:",
+        ],
+        items: [
+          "**Steel grade:** AISI 316, not a cheaper grade that can stain and rust",
+          "**Cable thickness:** the actual millimetres, not just \"heavy duty\"",
+          "**Spacing:** 2 inches if you have young children",
+          "**Warranty:** a signed card with the years written on it",
+          "**Emergency cutter:** included or not",
+        ],
+      },
+      {
+        heading: "Invisible grill vs normal grill cost",
+        paragraphs: [
+          "A welded iron grill can cost less on day one, but it needs repainting and rust repairs for as long as you own it. We compare the two fully in [invisible grill vs normal grill](/invisible-grill-vs-normal-grill).",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**Why don't you publish one fixed price?** Two balconies of the same size can need different cable, spacing and access. A written quote after measurement is the only honest price.",
+          "**Can I get an estimate before the visit?** Yes. WhatsApp photos of each opening with a rough width and height to **99711 43143** and we will guide you.",
+          "**Is the price the same for windows?** Windows are priced the same way, by area. See [invisible grills for windows](/invisible-grill-for-windows).",
+          "**Which areas do you cover?** Delhi, Noida, Greater Noida, Gurugram, Ghaziabad and Faridabad.",
+          "**How do I book a measurement?** Call or WhatsApp **99711 43143**, or use the [contact page](/contact-us).",
+        ],
+      },
+      {
+        heading: "Get your written quote",
+        paragraphs: [
+          "Call or WhatsApp **+91 99711 43143** or book a laser measurement through the [contact page](/contact-us). See finished balconies in the [gallery](/gallery).",
+        ],
+      },
+    ],
+  },
+  {
     slug: "skylight-installation-in-delhi",
     title: "Skylight Installation and Repair in Delhi",
     description: "Custom skylight installation and repair in Delhi by Solution Sahab. Durable, weather-resistant roof skylights for homes and offices. Call 99711 43143.",
