@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import { StructuredData } from "@/components/common/StructuredData";
+import { WebMcpTools } from "@/components/common/WebMcpTools";
 import { ASSETS } from "@/lib/constants";
 
 const gilroy = localFont({
@@ -161,6 +162,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <StructuredData />
+        <WebMcpTools />
         {children}
       </body>
     </html>

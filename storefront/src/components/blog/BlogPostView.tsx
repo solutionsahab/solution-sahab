@@ -8,6 +8,7 @@ import { BlogCard } from "@/components/blog/BlogCard";
 import { renderRichText } from "@/components/common/RichText";
 import { SITE } from "@/lib/seo";
 import { CONTACT_INFO } from "@/lib/constants";
+import { ORGANIZATION_ID } from "@/components/common/StructuredData";
 import { Carousel } from "@/components/common/Carousel";
 import {
   getReadingMinutes,
@@ -32,16 +33,20 @@ export function BlogPostView({ post }: BlogPostViewProps) {
 
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
+    "@id": `${SITE}/${post.slug}#article`,
     headline: post.title,
     description: post.description,
-    image: post.image?.src,
+    image: post.image && new URL(post.image.src, SITE).href,
     inLanguage: "en",
-    author: { "@type": "Organization", name: "Solution Sahab" },
+    // Same Organization node as the site-wide JSON-LD (StructuredData.tsx).
+    author: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "Solution Sahab", url: SITE },
     publisher: {
       "@type": "Organization",
+      "@id": ORGANIZATION_ID,
       name: "Solution Sahab",
       url: SITE,
+      logo: { "@type": "ImageObject", url: `${SITE}/images/logo.png` },
     },
     mainEntityOfPage: `${SITE}/${post.slug}`,
     datePublished: post.datePublished,
