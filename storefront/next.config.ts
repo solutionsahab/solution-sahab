@@ -25,31 +25,9 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // Agents find the Markdown version of the homepage through these Link headers.
-  async headers() {
-    return [
-      {
-        source: "/",
-        headers: [
-          {
-            key: "Link",
-            value: '</home.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"',
-          },
-          { key: "Vary", value: "Accept" },
-        ],
-      },
-    ];
-  },
+  // Markdown for agents (Accept: text/markdown) and its Link/Vary headers are handled in src/proxy.ts.
   async rewrites() {
     return {
-      // Agents asking for Markdown get it instead of the HTML homepage.
-      beforeFiles: [
-        {
-          source: "/",
-          has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }],
-          destination: "/home.md",
-        },
-      ],
       afterFiles: [
         { source: "/invisible-grill", destination: "/invisible-grills" },
         { source: "/pleated-mesh-in-delhi", destination: "/pleated-mesh" },

@@ -1,6 +1,6 @@
 // File: src/app/home.md/route.ts
 // Markdown version of the homepage for AI agents. "/" is rewritten here when the request
-// sends Accept: text/markdown (next.config.ts). The text is public/llms.txt, kept in one place.
+// sends Accept: text/markdown (src/proxy.ts). The text is public/llms.txt, kept in one place.
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
