@@ -53,8 +53,19 @@ lib/
   state/                Client hooks for forms, FAQ and navigation
   blog.ts, products.ts, product-page-configs.ts, info-pages.ts   Page content
   seo.ts, site-links.ts, facts.ts                                SEO and link helpers
+  service-areas.ts      Cities and links on /where-we-work
 proxy.ts                Redirects old /blog-list?cat=&page= URLs
 ```
+
+## Business facts and dates
+
+- `lib/facts.ts` holds the lowest figure found on the site (6+ years, 150+ customers). Older pages also claimed 10 years, 3,500+ and 10,000+ homes; do not use a higher number until the owner confirms it.
+- The service area is Pan India, based in Delhi NCR. Product page titles still target Delhi NCR searches. City pages (`lib/city-pages.ts`) are linked from `/where-we-work`.
+- Describe a certificate only as what the document shows. The cable report is a metal composition analysis, not a strength test.
+- Set `dateUpdated` on a blog post only after a real rewrite. It shows "Updated on" and changes the sitemap and structured data. Never change `datePublished`.
+- A post with a future `datePublished` stays hidden (page, blog list, related posts, sitemap, Markdown copy) and links to it show as plain text. Pages refresh hourly, so it appears by itself within about an hour of its time, at the first visits after that. Upload posts early this way; never give a post a past date it was not online for. Add a post to `public/llms.txt` only once it is live.
+- The sitemap gives a change date only for blog posts. Do not put the build time on other pages: Google ignores dates that are not accurate.
+- A photo is listed in the sitemap only under the first page that uses it (products, use cases, cities, then posts).
 
 ## How a lead flows
 

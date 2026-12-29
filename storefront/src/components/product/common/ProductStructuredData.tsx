@@ -1,21 +1,17 @@
-// File: src/components/product/common/ProductStructuredData.tsx
 import React from "react";
 import { CONTACT_INFO } from "@/lib/constants";
-import { BUSINESS_ID } from "@/components/common/StructuredData";
+import { BUSINESS_ID, SERVED_COUNTRY } from "@/components/common/StructuredData";
 import { FaqItem } from "@/lib/state/faq-state";
 
 export interface ProductStructuredDataProps {
   productName: string;
-  /** Short name used for serviceType, e.g. "Invisible Grills" */
   serviceName: string;
   description: string;
   image: string;
   material?: string;
   slug: string;
   faqs?: FaqItem[];
-  /** Parent page added to the breadcrumb trail, e.g. the main product page */
   parentCrumb?: { label: string; href: string };
-  /** Cities in areaServed; defaults to the Delhi NCR list */
   areaServed?: readonly string[];
 }
 
@@ -28,11 +24,10 @@ export function ProductStructuredData({
   slug,
   faqs,
   parentCrumb,
-  areaServed = CONTACT_INFO.SERVED_CITIES,
+  areaServed,
 }: ProductStructuredDataProps) {
   const productUrl = `https://solutionsahab.com/${slug.replace(/^\//, "")}`;
 
-  // Installed to measure and quoted after a site visit, so this is a Service with no price.
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -50,10 +45,7 @@ export function ProductStructuredData({
       url: "https://solutionsahab.com",
       telephone: CONTACT_INFO.PHONE_PRIMARY,
     },
-    areaServed: areaServed.map((city) => ({
-      "@type": "City",
-      name: city,
-    })),
+    areaServed: areaServed?.map((city) => ({ "@type": "City", name: city })) ?? SERVED_COUNTRY,
     availableChannel: {
       "@type": "ServiceChannel",
       serviceUrl: productUrl,

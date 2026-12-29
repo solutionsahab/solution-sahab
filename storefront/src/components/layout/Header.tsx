@@ -1,4 +1,3 @@
-// File: src/components/layout/Header.tsx
 "use client";
 
 import React from "react";
@@ -7,10 +6,10 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { useNavState } from "@/lib/state/nav-state";
 import { ASSETS, CONTACT_INFO } from "@/lib/constants";
+import { FACTS } from "@/lib/facts";
 import { INVISIBLE_GRILL_USE_CASE_LINKS as USE_CASE_NAV } from "@/lib/site-links";
 
-/** serviceArea: shown in the top bar; city landing pages pass their city */
-export function Header({ serviceArea = "Delhi NCR" }: { serviceArea?: string }) {
+export function Header({ cityServed }: { cityServed?: string }) {
   const {
     isMobileMenuOpen,
     openDropdown,
@@ -22,7 +21,6 @@ export function Header({ serviceArea = "Delhi NCR" }: { serviceArea?: string }) 
 
   const logoUrl = ASSETS.LOGO_LOCAL;
 
-  // Escape closes whichever menu is open.
   React.useEffect(() => {
     if (!openDropdown && !isMobileMenuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -36,10 +34,9 @@ export function Header({ serviceArea = "Delhi NCR" }: { serviceArea?: string }) 
 
   return (
     <div className="fixed top-0 left-0 right-0 z-50 flex flex-col">
-      {/* Top Notification Bar */}
       <div className="bg-inverse-surface text-inverse-on-surface py-1 sm:py-1.5 px-3 sm:px-4 text-center border-b border-inverse-surface/10 shadow-[0_1px_4px_rgba(0,0,0,0.05)]">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 sm:gap-3 font-caption-caps text-[10px] sm:text-caption-caps tracking-wider uppercase">
-          <span>Site visit across {serviceArea}</span>
+          <span>{cityServed ? `Site visit across ${cityServed}` : FACTS.serviceAreaLabel}</span>
           <span className="opacity-40" aria-hidden="true">
             |
           </span>
@@ -54,10 +51,8 @@ export function Header({ serviceArea = "Delhi NCR" }: { serviceArea?: string }) 
         </div>
       </div>
 
-      {/* Main Navigation Header */}
       <header className="h-16 sm:h-20 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-surface-container">
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3 sm:gap-4">
-          {/* Logo & Brand Name */}
           <Link
             className="flex items-center group focus:outline-none focus:ring-2 focus:ring-primary rounded-lg p-0.5 shrink-0"
             href="/"
@@ -73,12 +68,10 @@ export function Header({ serviceArea = "Delhi NCR" }: { serviceArea?: string }) 
             />
           </Link>
 
-          {/* Desktop Navigation Links */}
           <nav
             className="hidden xl:flex items-center gap-7 h-full"
             aria-label="Main Navigation"
           >
-            {/* Products Dropdown */}
             <div className="relative group h-full flex items-center">
               <button
                 type="button"
@@ -213,7 +206,6 @@ export function Header({ serviceArea = "Delhi NCR" }: { serviceArea?: string }) 
               </div>
             </div>
 
-            {/* About Us Dropdown */}
             <div className="relative group h-full flex items-center">
               <button
                 type="button"
@@ -268,6 +260,16 @@ export function Header({ serviceArea = "Delhi NCR" }: { serviceArea?: string }) 
                 </Link>
                 <Link
                   className="p-2.5 rounded-lg hover:bg-surface-container-low font-label-md text-label-md text-on-surface font-medium block"
+                  href="/where-we-work"
+                  onClick={() => {
+                    closeMobileMenu();
+                    closeDropdown();
+                  }}
+                >
+                  Where We Work
+                </Link>
+                <Link
+                  className="p-2.5 rounded-lg hover:bg-surface-container-low font-label-md text-label-md text-on-surface font-medium block"
                   href="/privacy-policy"
                   onClick={() => {
                     closeMobileMenu();
@@ -305,11 +307,9 @@ export function Header({ serviceArea = "Delhi NCR" }: { serviceArea?: string }) 
             </Link>
           </nav>
 
-          {/* Desktop & Mobile Actions */}
           <div className="flex items-center gap-3 shrink-0">
 
             <div className="hidden sm:flex">
-              {/* Desktop Booking Button */}
             <Button
               href="/#quick-booking"
               variant="primary"
@@ -320,9 +320,7 @@ export function Header({ serviceArea = "Delhi NCR" }: { serviceArea?: string }) 
             </Button>
 
             </div>
-            
 
-            {/* Mobile Hamburger Menu Toggle */}
             <button
               type="button"
               className="xl:hidden w-10 h-10 flex items-center justify-center rounded-xl text-on-surface hover:bg-surface-container active:bg-surface-container-high focus:outline-none focus:ring-2 focus:ring-primary transition-colors shrink-0"
@@ -340,14 +338,12 @@ export function Header({ serviceArea = "Delhi NCR" }: { serviceArea?: string }) 
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
         {isMobileMenuOpen && (
           <div
             className="xl:hidden bg-surface-container-lowest border-b border-surface-container px-4 sm:px-6 py-5 shadow-2xl max-h-[calc(100vh-4rem)] overflow-y-auto"
             id="mobile-menu"
           >
             <div className="flex flex-col gap-3">
-              {/* Primary Mobile CTA Button */}
               <div className="pb-3 border-b border-slate-100">
                 <Button
                   href="/#quick-booking"
@@ -490,6 +486,13 @@ export function Header({ serviceArea = "Delhi NCR" }: { serviceArea?: string }) 
                     onClick={closeMobileMenu}
                   >
                     Our Team
+                  </Link>
+                  <Link
+                    href="/where-we-work"
+                    className="font-body-md text-slate-700 hover:text-primary py-1"
+                    onClick={closeMobileMenu}
+                  >
+                    Where We Work
                   </Link>
                   <Link
                     href="/privacy-policy"

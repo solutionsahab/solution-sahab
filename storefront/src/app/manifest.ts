@@ -1,4 +1,3 @@
-// File: src/app/manifest.ts
 import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
@@ -6,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Solution Sahab",
     short_name: "Solution Sahab",
     description:
-      "Invisible grills, pleated mosquito mesh, honeycomb partitions and security mesh across Delhi NCR.",
+      "Invisible grills, pleated mosquito mesh, honeycomb partitions and security mesh across India, based in Delhi NCR.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

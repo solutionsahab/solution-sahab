@@ -1,11 +1,11 @@
-// File: src/app/(posts)/[slug]/page.tsx
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogPostView } from "@/components/blog/BlogPostView";
-import { BLOG_POSTS, getBlogPost, withBrand } from "@/lib/blog";
+import { BLOG_POSTS, getBlogPost, getLastChanged, withBrand } from "@/lib/blog";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -31,7 +31,7 @@ export async function generateMetadata({
     description: post.description,
     type: "article",
     publishedTime: post.datePublished,
-    modifiedTime: post.datePublished,
+    modifiedTime: getLastChanged(post),
     image: post.image
       ? {
           url: post.image.src,

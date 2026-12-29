@@ -1,15 +1,11 @@
-// File: src/components/common/RichText.tsx
 import React from "react";
 import Link from "next/link";
+import { unlinkHiddenPosts } from "@/lib/blog";
 
-/**
- * Renders body copy with inline emphasis and internal links.
- * Syntax: "**bold**" and "text [Invisible Grills](/invisible-grills) more text"
- * Only internal paths (starting with "/") are treated as links.
- */
-export function renderRichText(text: string): React.ReactNode[] {
+export function renderRichText(source: string): React.ReactNode[] {
+  const text = unlinkHiddenPosts(source);
   const nodes: React.ReactNode[] = [];
-  const pattern = /\*\*([^*]+)\*\*|\[([^\]]+)\]\((\/[^)\s]+)\)/g;
+  const pattern = /\*\*([^*]+)\*\*|\[([^\]]+)\]\((\/[^)\s]+|https:\/\/[^)\s]+)\)/g;
 
   let lastIndex = 0;
   let match: RegExpExecArray | null;

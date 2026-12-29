@@ -5,7 +5,7 @@ const STEPS = [
     number: "01",
     title: "Contact Us",
     description:
-      "Reach out via WhatsApp or book a doorstep visit anywhere in Delhi NCR.",
+      "Reach out via WhatsApp or book a doorstep visit anywhere in India.",
   },
   {
     number: "02",
@@ -36,7 +36,6 @@ export function ProcessSection() {
           How It Works
         </h2>
 
-        {/* 3 compact numbered steps: a row on desktop, stacked on phones */}
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-8 list-none m-0 p-0">
           {STEPS.map((step, index) => (
             <li key={step.number} className="flex gap-3">

@@ -1,4 +1,3 @@
-// File: src/lib/product-page-configs.ts
 import { ASSETS } from "@/lib/constants";
 import { FaqItem } from "@/lib/state/faq-state";
 import {
@@ -13,12 +12,9 @@ import {
 export interface ProductPageConfig {
   slug: string;
   leadSource: string;
-  /** Product preselected on the booking form, from PRODUCT_OPTIONS; sent to Cratio */
   formProduct: string;
   faqDescription: string;
-  /** serviceType in structured data; defaults to hero.productName */
   serviceName?: string;
-  /** Cities in structured data areaServed; defaults to the Delhi NCR list */
   areaServed?: string[];
   metadata: {
     title: string;
@@ -171,27 +167,6 @@ export const PRODUCT_CONFIGS: Record<string, ProductPageConfig> = {
         },
       ],
     },
-    // specs: {
-    //   title: "Technical Specification",
-    //   subtitle:
-    //     "Every component used in our invisible grill installations is engineered to withstand extreme high-rise wind loads, rain, and intense summer sun.",
-    //   callout: {
-    //     title: "Grade 316 vs Grade 304/202 Wire",
-    //     text: "Delhi NCR's heavy atmospheric smog and monsoon humidity cause cheap 304 or 202 wire to rust within 8 to 14 months. Solution Sahab uses genuine AISI 316 Marine Grade wire alloyed with molybdenum, ensuring it stays rust-free for long time.",
-    //   },
-    //   specs: [
-    //     { label: "Cable Metallurgy", val: "AISI 316 Marine Grade Stainless Steel" },
-    //     { label: "Cable Diameter", val: "2.5 mm & 3.0 mm Options" },
-    //     { label: "Tensile Breaking Load", val: "400 kgf per Cable (Proof-Tested)" },
-    //     { label: "Outer Protective Sheath", val: "Virgin UV-Stabilized Transparent Nylon / Teflon" },
-    //     { label: "Track Extrusion Profile", val: "6063-T6 Heavy Architectural Aluminum Alloy" },
-    //     { label: "Track Surface Finish", val: "AkzoNobel Exterior Powder Coat (Charcoal, White, Bronze)" },
-    //     { label: "Cable Pitch Options", val: "50 mm (2\") Child-Safe / 75 mm (3\") Standard" },
-    //     { label: "Substrate Anchoring", val: "Hilti / Fischer Stainless Mechanical Expansion Bolts" },
-    //     { label: "Emergency Evacuation", val: "Cuts with wire shears in under 15 seconds" },
-    //     { label: "Written Warranty", val: "5-Year Warranty" },
-    //   ],
-    // },
     trustPillars: {
       title: "Why Choose Solution Sahab for Invisible Grills?",
       subtitle:
@@ -366,34 +341,6 @@ export const PRODUCT_CONFIGS: Record<string, ProductPageConfig> = {
         },
       ],
     },
-    // specs: {
-    //   title: "Technical Specification",
-    //   subtitle:
-    //     "Every pleated mesh system is custom-manufactured at our Nilothi facility using industrial-grade Jindal extrusions and German cord technology.",
-    //   callout: {
-    //     title: "Jindal T6 6063 Aluminum vs Cheap Local Frames",
-    //     text: "Cheap market screens use 0.6mm recycled aluminum profiles and nylon strings that snap within months. Solution Sahab uses heavy-gauge Jindal T6 6063 alloy with German Kevlar guide cords, ensuring snag-free glide for years.",
-    //   },
-    //   specs: [
-    //     { label: "Frame Metallurgy", val: "Jindal T6 6063 Architectural Grade Aluminum" },
-    //     { label: "Extrusion Thickness", val: "1.2 mm – 1.4 mm Heavy Wall Profile" },
-    //     { label: "Mesh Material", val: "UV-Stabilized Waterproof PVC-Coated Polyester" },
-    //     { label: "Mesh Pleat Pitch", val: "20 mm Heat-Set Accordion Pleats (Non-Sagging)" },
-    //     { label: "Internal Guide Cords", val: "High-Tensile German Kevlar Wire" },
-    //     { label: "Bottom Track Profile", val: "3 mm Ultra-Low Floor Guide (Barrier-Free)" },
-    //     { label: "Magnetic Latching", val: "Full-Length Neodymium Magnetic Strip" },
-    //     { label: "Surface Finish", val: "AkzoNobel Pure Polyester Powder Coat (White, Charcoal, Bronze, Black)" },
-    //     { label: "Wind Resistance", val: "Tested against 60 km/h high-rise balcony gusts" },
-    //     { label: "Written Warranty", val: "5-Year Direct Manufacturer Warranty" },
-    //   ],
-    // },
-    // trustPillars: {
-    //   title: "Why Choose Solution Sahab for Pleated Mesh?",
-    //   subtitle:
-    //     "Engineered with certified Jindal aluminum, heat-set German cords, and zero-compromise craftsmanship across Delhi NCR.",
-    //   pillars: COMMON_TRUST_PILLARS,
-    //   showCertificates: true,
-    // },
     applications: {
       title: "Where Can You Install Pleated Mosquito Mesh?",
       subtitle:
@@ -561,35 +508,6 @@ export const PRODUCT_CONFIGS: Record<string, ProductPageConfig> = {
         },
       ],
     },
-    // specs: {
-    //   title: "Technical Specification",
-    //   subtitle:
-    //     "Engineered with heavy-wall structural Jindal aluminum extrusions and high-tensile wire mesh, built to provide unyielding physical security without compromising ventilation.",
-    //   callout: {
-    //     title: "Jindal T6 Structural Alloy vs Thin Local Fabrications",
-    //     text: "Local fabricators use thin scrap aluminum that flexes under pressure and thin screens easily slit with a cutter. Solution Sahab uses genuine 1.5mm–2.0mm Jindal T6 extrusions with high-tensile woven metal mesh and multi-point mortise locks for impenetrable defense.",
-    //   },
-    //   specs: [
-    //     { label: "Frame Metallurgy", val: "Jindal T6 6063 Architectural Grade Structural Alloy" },
-    //     { label: "Extrusion Wall Thickness", val: "1.5 mm – 2.0 mm Heavy-Duty Profile" },
-    //     { label: "Mesh Strand Thickness", val: "0.8 mm – 1.0 mm High-Tensile Marine Woven Wire" },
-    //     { label: "Impact & Shear Standard", val: "Knife-Shear & Dynamic Kick Resistance Tested" },
-    //     { label: "Locking Hardware", val: "Multi-Point Deadbolt Security Mortise System" },
-    //     { label: "Bottom Guide Profile", val: "Low-Rise 4 mm Barrier-Free Threshold or Recessed Track" },
-    //     { label: "Partition Infill Options", val: "Security Mesh, Toughened Glass, Acoustic Acrylic / Fluted Polycarbonate" },
-    //     { label: "Surface Finish", val: "AkzoNobel Pure Polyester Powder Coat (Charcoal, Bronze, White, Black)" },
-    //     { label: "Pest Defense", val: "100% Mosquito, Rodent, Lizard, and Flying Insect Block" },
-    //     { label: "Written Warranty", val: "5-Year Direct Manufacturer Warranty" },
-    //   ],
-    // },
-    // Hidden on the page, like the other products' pillars.
-    // trustPillars: {
-    //   title: "Why Choose Solution Sahab for Aluminum Mesh?",
-    //   subtitle:
-    //     "Heavy-duty materials, precision CNC manufacturing, and professional in-house installation across Delhi NCR.",
-    //   pillars: COMMON_TRUST_PILLARS,
-    //   showCertificates: true,
-    // },
     applications: {
       title: "Where Can You Install Aluminum Mesh & Partitions?",
       subtitle:
@@ -757,34 +675,6 @@ export const PRODUCT_CONFIGS: Record<string, ProductPageConfig> = {
         },
       ],
     },
-    // specs: {
-    //   title: "Technical Specification",
-    //   subtitle:
-    //     "Precision fabricated at our Nilothi facility using Jindal structural extrusions, German tensioning cords, and multi-layer thermal cellular fabrics.",
-    //   callout: {
-    //     title: "Cellular Air-Trapping vs Flat Blinds & Drapes",
-    //     text: "Ordinary roller blinds and cloth curtains allow heat to radiate straight through the glass. Honeycomb cells trap dead air within their hexagonal chambers, acting as an insulating barrier that keeps interiors cooler during Delhi summers.",
-    //   },
-    //   specs: [
-    //     { label: "Frame Metallurgy", val: "Jindal T6 6063 Architectural Grade Aluminum" },
-    //     { label: "Extrusion Wall Thickness", val: "1.2 mm – 1.4 mm Heavy-Gauge Profile" },
-    //     { label: "Cellular Geometry", val: "25 mm / 38 mm Single-Cell Hexagonal Air Pockets" },
-    //     { label: "Fabric Metallurgy", val: "Hydrophobic Non-Woven Spunlace Polyester" },
-    //     { label: "Light Control Options", val: "Translucent Light-Filtering or 100% Blackout (Alu-Foil Lined)" },
-    //     { label: "System Typologies", val: "Single Shutter, Double Shutter, and Duet (Mesh + Honeycomb 2-in-1)" },
-    //     { label: "Internal Tension Cords", val: "High-Tensile German Kevlar Guide System" },
-    //     { label: "Floor Guide Profile", val: "3 mm Ultra-Low Barrier-Free Track" },
-    //     { label: "Surface Finish", val: "AkzoNobel Pure Polyester Powder Coat (Charcoal, Bronze, White, Black)" },
-    //     { label: "Written Warranty", val: "5-Year Direct Manufacturer Warranty" },
-    //   ],
-    // },
-    // trustPillars: {
-    //   title: "Why Choose Solution Sahab for Honeycomb Partitions?",
-    //   subtitle:
-    //     "Customized cellular fabrics, robust Jindal aluminum channels, and verified ISO quality standards across Delhi NCR.",
-    //   pillars: COMMON_TRUST_PILLARS,
-    //   showCertificates: true,
-    // },
     applications: {
       title: "Where Can You Install Honeycomb Partitions?",
       subtitle:
@@ -952,34 +842,6 @@ export const PRODUCT_CONFIGS: Record<string, ProductPageConfig> = {
         },
       ],
     },
-    // specs: {
-    //   title: "Technical Specification",
-    //   subtitle:
-    //     "Precision built using heavy-wall architectural aluminum cassettes, heavy-duty tubular drive motors, and wind-stable zip retention side tracks.",
-    //   callout: {
-    //     title: "Zip-Channel Lock vs Free-Hanging Roller Blinds",
-    //     text: "Ordinary outdoor roller blinds hang freely or use wire cables that oscillate violently in gusts, causing fabric fraying. Solution Sahab zip screens feature an interlocking side zip guide that keeps the screen drum-taut, wind-stable, and 100% bug-proof.",
-    //   },
-    //   specs: [
-    //     { label: "Motor Drive", val: "High-Torque Tubular Electronic Motor (Somfy / Dooya) with Thermal Protection" },
-    //     { label: "Control Interfaces", val: "Multi-Channel Handheld RF Remote, Wall Switch, and Smart Home App Integration" },
-    //     { label: "Side Track Guide", val: "Heavy-Wall Aluminum Extrusion with High-Wind Zip-Lock Channel" },
-    //     { label: "Wind Resistance Rating", val: "Wind Class 3 (Tested against up to 80 km/h gust forces without blowout)" },
-    //     { label: "Screen Metallurgy", val: "UV-Stabilized High-Tensile PVC-Coated Polyester Technical Solar Screen" },
-    //     { label: "Solar Heat & UV Block", val: "Rejects up to 90% solar heat and 95% UV radiation (1%–5% Openness Factor)" },
-    //     { label: "Rain & Weatherproofing", val: "Hydrophobic water-repellent surface shields against driving monsoon splatters" },
-    //     { label: "Headbox Cassette", val: "Fully enclosed 100mm / 120mm architectural aluminum protective housing" },
-    //     { label: "Surface Finish", val: "AkzoNobel Pure Polyester Powder Coat (Anthracite, Charcoal, Bronze, White)" },
-    //     { label: "Written Warranty", val: "5-Year Direct Manufacturer Warranty" },
-    //   ],
-    // },
-    // trustPillars: {
-    //   title: "Why Choose Solution Sahab for Weather Screens?",
-    //   subtitle:
-    //     "European tubular motors, heavy-gauge aluminum zip tracks, and dedicated technical support across Delhi NCR.",
-    //   pillars: COMMON_TRUST_PILLARS,
-    //   showCertificates: true,
-    // },
     applications: {
       title: "Where Can You Install Automatic Weather Screens?",
       subtitle:
@@ -1319,34 +1181,6 @@ export const PRODUCT_CONFIGS: Record<string, ProductPageConfig> = {
         },
       ],
     },
-    // specs: {
-    //   title: "Technical Specification",
-    //   subtitle:
-    //     "Precision fabricated using high-grade Stainless Steel 304 seamless pipes, dual nylon pulleys, and high-tensile cords built for daily laundry use.",
-    //   callout: {
-    //     title: "SS-304 Stainless Steel vs Thin Chrome-Plated Iron",
-    //     text: "Cheap market drying hangers use thin 0.4mm electroplated iron pipes that rust within months, leaving permanent rust marks on expensive clothing. Solution Sahab uses heavy-gauge Stainless Steel 304 pipes that will never rust, sag, or stain clothes.",
-    //   },
-    //   specs: [
-    //     { label: "Pipe Metallurgy", val: "100% Genuine Stainless Steel 304 Grade (Non-Corrosive Seamless Tube)" },
-    //     { label: "Pipe Wall Thickness", val: "0.8 mm – 1.0 mm Heavy-Gauge Profile (19 mm Outer Diameter)" },
-    //     { label: "Rod Configurations", val: "4-Pipe, 5-Pipe, or 6-Pipe Systems with Independent Control" },
-    //     { label: "Available Lengths", val: "4 ft, 5 ft, 6 ft, 7 ft, and 8 ft (Custom-cut to fit your balcony dimension)" },
-    //     { label: "Pulley System", val: "High-Durability Nylon Wheels with Stainless Steel Axis Bushings" },
-    //     { label: "Hoist Cord Material", val: "High-Tensile UV-Stabilized Braided Cord with Inner Nylon Core" },
-    //     { label: "Wall Tie-Off Cleat", val: "Heavy-Duty Powder-Coated Dual Locking Tie-Down Plate" },
-    //     { label: "Load Capacity", val: "5 kg per individual pipe (Total 25 kg to 30 kg wet laundry capacity)" },
-    //     { label: "Mounting Anchors", val: "Rust-Resistant Stainless Steel Concrete Ceiling Expansion Bolts" },
-    //     { label: "Written Warranty", val: "5-Year Direct Manufacturer Warranty" },
-    //   ],
-    // },
-    // trustPillars: {
-    //   title: "Why Choose Solution Sahab for Ceiling Hangers?",
-    //   subtitle:
-    //     "High-grade SS-304 components, smooth dual pulleys, and prompt installation across Delhi NCR.",
-    //   pillars: COMMON_TRUST_PILLARS,
-    //   showCertificates: true,
-    // },
     applications: {
       title: "Where Can You Install Ceiling Cloth Hangers?",
       subtitle:

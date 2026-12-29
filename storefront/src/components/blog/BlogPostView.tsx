@@ -11,6 +11,8 @@ import { CONTACT_INFO } from "@/lib/constants";
 import { ORGANIZATION_ID } from "@/components/common/StructuredData";
 import { Carousel } from "@/components/common/Carousel";
 import {
+  formatPostDate,
+  getLastChanged,
   getReadingMinutes,
   getRelatedProductLink,
   getRelatedPosts,
@@ -38,8 +40,7 @@ export function BlogPostView({ post }: BlogPostViewProps) {
     headline: post.title,
     description: post.description,
     image: post.image && new URL(post.image.src, SITE).href,
-    inLanguage: "en",
-    // Same Organization node as the site-wide JSON-LD (StructuredData.tsx).
+    inLanguage: post.language ?? "en",
     author: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "Solution Sahab", url: SITE },
     publisher: {
       "@type": "Organization",
@@ -50,7 +51,7 @@ export function BlogPostView({ post }: BlogPostViewProps) {
     },
     mainEntityOfPage: `${SITE}/${post.slug}`,
     datePublished: post.datePublished,
-    dateModified: post.datePublished,
+    dateModified: getLastChanged(post),
     timeRequired: `PT${getReadingMinutes(post)}M`,
   };
 
@@ -61,26 +62,37 @@ export function BlogPostView({ post }: BlogPostViewProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
-      <PageHero
-        eyebrow="Solution Sahab Blog"
-        title={post.title}
-        description={post.description}
-        breadcrumbs={[
-          { label: "Blog", href: "/blog-list" },
-          { label: crumbTitle },
-        ]}
-        image={post.image}
-      >
-        <p className="mt-4 mb-0 text-xs sm:text-sm text-neutral-600">
-          <time dateTime={post.datePublished} className="font-semibold text-neutral-950">
-            {post.dateLabel}
-          </time>
-          <span aria-hidden="true"> | </span>
-          {getReadTime(post)}
-          <span aria-hidden="true"> | </span>
-          Solution Sahab field team
-        </p>
-      </PageHero>
+      <div lang={post.language}>
+        <PageHero
+          eyebrow="Solution Sahab Blog"
+          title={post.title}
+          description={post.description}
+          breadcrumbs={[
+            { label: "Blog", href: "/blog-list" },
+            { label: crumbTitle },
+          ]}
+          image={post.image}
+        >
+          <p className="mt-4 mb-0 text-xs sm:text-sm text-neutral-600">
+            <time dateTime={post.datePublished} className="font-semibold text-neutral-950">
+              {post.dateLabel}
+            </time>
+            {post.dateUpdated && (
+              <>
+                <span aria-hidden="true"> | </span>
+                Updated on{" "}
+                <time dateTime={post.dateUpdated} className="font-semibold text-neutral-950">
+                  {formatPostDate(post.dateUpdated)}
+                </time>
+              </>
+            )}
+            <span aria-hidden="true"> | </span>
+            {getReadTime(post)}
+            <span aria-hidden="true"> | </span>
+            Solution Sahab field team
+          </p>
+        </PageHero>
+      </div>
 
       {post.images && post.images.length > 0 && (
         <section className="w-full bg-white pt-8 sm:pt-10">
@@ -112,42 +124,45 @@ export function BlogPostView({ post }: BlogPostViewProps) {
       )}
 
       {post.sections.length > 0 && (
-        <section className="w-full bg-white py-10 sm:py-12 border-b border-neutral-300 scroll-mt-28" aria-label="Article body">
+        <section className="w-full bg-white py-10 sm:py-12 border-b border-neutral-300 scroll-mt-28" aria-label="Article body" lang={post.language}>
           <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
             <div className="max-w-3xl flex flex-col gap-8">
-              {post.sections.map((articleSection) => (
-                <section
-                  key={articleSection.heading}
-                  aria-label={articleSection.heading}
-                >
-                  <h2 className="text-xl sm:text-2xl font-semibold text-neutral-950 tracking-tight leading-snug m-0 mb-3">
-                    {articleSection.heading}
-                  </h2>
-                  <div className="flex flex-col gap-3">
-                    {articleSection.paragraphs.map((paragraph) => (
-                      <p
-                        key={paragraph}
-                        className="text-[15px] sm:text-base text-neutral-700 leading-relaxed m-0"
-                      >
-                        {renderRichText(paragraph)}
-                      </p>
-                    ))}
-                  </div>
-
-                  {articleSection.items && articleSection.items.length > 0 && (
-                    <ul className="mt-4 flex flex-col gap-2 list-none p-0 m-0">
-                      {articleSection.items.map((item) => (
-                        <li
-                          key={item}
-                          className="border-l-2 border-[#1B4D8E] pl-3 text-[15px] sm:text-base text-neutral-700 leading-relaxed"
+              {post.sections.map((articleSection) => {
+                const List = articleSection.ordered ? "ol" : "ul";
+                return (
+                  <section
+                    key={articleSection.heading}
+                    aria-label={articleSection.heading}
+                  >
+                    <h2 className="text-xl sm:text-2xl font-semibold text-neutral-950 tracking-tight leading-snug m-0 mb-3">
+                      {articleSection.heading}
+                    </h2>
+                    <div className="flex flex-col gap-3">
+                      {articleSection.paragraphs.map((paragraph, index) => (
+                        <p
+                          key={index}
+                          className="text-[15px] sm:text-base text-neutral-700 leading-relaxed m-0"
                         >
-                          {renderRichText(item)}
-                        </li>
+                          {renderRichText(paragraph)}
+                        </p>
                       ))}
-                    </ul>
-                  )}
-                </section>
-              ))}
+                    </div>
+
+                    {articleSection.items && articleSection.items.length > 0 && (
+                      <List className={`mt-4 mb-0 flex flex-col gap-2 ${articleSection.ordered ? "list-decimal pl-6 marker:font-semibold marker:text-[#1B4D8E]" : "list-none p-0"}`}>
+                        {articleSection.items.map((item, index) => (
+                          <li
+                            key={index}
+                            className={`text-[15px] sm:text-base text-neutral-700 leading-relaxed ${articleSection.ordered ? "pl-1" : "border-l-2 border-[#1B4D8E] pl-3"}`}
+                          >
+                            {renderRichText(item)}
+                          </li>
+                        ))}
+                      </List>
+                    )}
+                  </section>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -284,7 +299,6 @@ export function BlogPostView({ post }: BlogPostViewProps) {
                 View all posts
               </Link>
             </div>
-            {/* One-row swipe carousel (CSS scroll-snap), same as the homepage gallery */}
             <Carousel label="Related notes" className="flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 scroll-px-5 sm:mx-0 sm:px-0 sm:scroll-px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {relatedPosts.map((related) => (
                 <div

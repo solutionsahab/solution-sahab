@@ -1,4 +1,3 @@
-// File: src/components/common/StructuredData.tsx
 import React from "react";
 import { ASSETS, CONTACT_INFO } from "@/lib/constants";
 import { PRODUCT_LINKS } from "@/lib/site-links";
@@ -25,9 +24,9 @@ const BRANCH_OFFICE_ADDRESS = {
 };
 
 const DESCRIPTION =
-  "Engineered architectural safety & luxury fenestration systems: custom invisible grills, pleated mosquito mesh, honeycomb partitions, and security screens across Delhi NCR.";
+  "Engineered architectural safety & luxury fenestration systems: custom invisible grills, pleated mosquito mesh, honeycomb partitions, and security screens across India, based in Delhi NCR.";
 
-const AREA_SERVED = CONTACT_INFO.SERVED_CITIES.map((name) => ({ "@type": "City", name }));
+export const SERVED_COUNTRY = { "@type": "Country", name: "India" };
 
 const CONTACT_POINTS = [
   CONTACT_INFO.PHONE_PRIMARY,
@@ -45,7 +44,6 @@ const CONTACT_POINTS = [
 const SAME_AS = [CONTACT_INFO.GOOGLE_MAPS_URL, CONTACT_INFO.INSTAGRAM_URL, CONTACT_INFO.YOUTUBE_URL];
 
 export function StructuredData() {
-  // The company as a whole: both offices, all contact numbers and social profiles.
   const organizationSchema = {
     "@type": "Organization",
     "@id": ORGANIZATION_ID,
@@ -57,13 +55,12 @@ export function StructuredData() {
     email: CONTACT_INFO.EMAIL,
     telephone: CONTACT_INFO.PHONE_PRIMARY,
     address: [HEAD_OFFICE_ADDRESS, BRANCH_OFFICE_ADDRESS],
-    areaServed: AREA_SERVED,
+    areaServed: SERVED_COUNTRY,
     contactPoint: CONTACT_POINTS,
     sameAs: SAME_AS,
   };
 
   const localBusinessSchema = {
-    // LocalBusiness listed too: some parsers don't map the subtype to LocalBusiness/Organization.
     "@type": ["HomeAndConstructionBusiness", "LocalBusiness"],
     "@id": BUSINESS_ID,
     name: "Solution Sahab",
@@ -81,7 +78,7 @@ export function StructuredData() {
       latitude: "28.6692",
       longitude: "77.0654",
     },
-    areaServed: AREA_SERVED,
+    areaServed: SERVED_COUNTRY,
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -117,7 +114,6 @@ export function StructuredData() {
     },
   };
 
-  // One script per node, so parsers that skip @graph still see each type.
   const nodes = [
     organizationSchema,
     localBusinessSchema,

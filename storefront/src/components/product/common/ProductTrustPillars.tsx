@@ -1,7 +1,7 @@
-// File: src/components/product/common/ProductTrustPillars.tsx
 import React from "react";
 import Image from "next/image";
 import { Carousel } from "@/components/common/Carousel";
+import { ASSETS } from "@/lib/constants";
 
 export interface TrustPillarItem {
   title: string;
@@ -19,17 +19,17 @@ const DEFAULT_CERTIFICATES = [
   {
     title: "ISO-9001:2015 Quality Certificate",
     alt: "Solution Sahab ISO-9001:2015 Quality Certification",
-    src: "/images/certificates/iso-9001-certificate.jpg",
+    src: ASSETS.CERTIFICATES.ISO_9001,
   },
   {
-    title: "NABL Tensile Load Test Report",
-    alt: "Solution Sahab Wire Tensile Strength Test Report",
-    src: "/images/certificates/nabl-tensile-test-report.jpg",
+    title: "Cable Metal Composition Report",
+    alt: "Laboratory report listing the metals in a Solution Sahab wire rope sample",
+    src: ASSETS.CERTIFICATES.CABLE_COMPOSITION,
   },
   {
-    title: "RWA Society Safety Compliance",
-    alt: "Solution Sahab High-Rise Balcony Safety Compliance Certificate",
-    src: "/images/certificates/metallurgy-compliance-certificate.jpg",
+    title: "Aluminium 6063-T6 Test Certificate",
+    alt: "Jindal Aluminium test certificate for 6063-T6 sections supplied to Solution Sahab",
+    src: ASSETS.CERTIFICATES.ALUMINIUM_ALLOY,
   },
 ];
 
@@ -42,7 +42,6 @@ export function ProductTrustPillars({
   return (
     <section className="w-full bg-neutral-50/70 py-10 sm:py-12 border-b border-neutral-200">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Section Header */}
         <div className="max-w-3xl mb-6">
           <h2 className="text-2xl sm:text-3xl font-gilroy font-extrabold text-neutral-950 tracking-tight m-0 mb-2">
             {title}
@@ -52,7 +51,6 @@ export function ProductTrustPillars({
           </p>
         </div>
 
-        {/* 6 Feature Cards */}
         {pillars && pillars.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
             {pillars.map((p) => (
@@ -71,7 +69,6 @@ export function ProductTrustPillars({
           </div>
         )}
 
-        {/* Real Certification Proof Cards */}
         {showCertificates && (
           <div className="border border-neutral-200 bg-white p-4 sm:p-6">
             <div className="mb-4">
@@ -80,7 +77,6 @@ export function ProductTrustPillars({
               </h3>
             </div>
 
-            {/* Phones swipe through the certificates; wider screens show all 3 */}
             <Carousel label="Test certificates" className="flex gap-4 overflow-x-auto snap-x snap-mandatory sm:grid sm:grid-cols-3 sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {DEFAULT_CERTIFICATES.map((cert) => (
                 <div key={cert.title} className="shrink-0 snap-start w-[60%] sm:w-auto border border-neutral-200 bg-neutral-50 p-3">

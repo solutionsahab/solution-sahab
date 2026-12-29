@@ -1,14 +1,10 @@
-// File: src/lib/city-pages.ts
-// City landing pages served at /<product>/<city>, e.g. /invisible-grills/lucknow.
-// SEO only: nothing on the site links here; Google finds them through the sitemap.
-// Product specs come from PRODUCT_CONFIGS; the local copy below is written per product and city.
 import { FACTS } from "@/lib/facts";
 import { COMMON_TRUST_PILLARS, PRODUCT_CONFIGS, type ProductPageConfig } from "@/lib/product-page-configs";
 import type { OverviewBullet, ProductBenefitItem } from "@/components/product/common";
 
 type CityKey = "lucknow" | "varanasi" | "patna";
 
-const CITIES: Record<CityKey, { name: string; state: string; areas: string }> = {
+export const CITIES: Record<CityKey, { name: string; state: string; areas: string }> = {
   lucknow: {
     name: "Lucknow",
     state: "Uttar Pradesh",
@@ -44,14 +40,11 @@ interface LocalCopy {
 
 interface ProductTemplate {
   name: string;
-  /** Value of PRODUCT_OPTIONS sent to Cratio */
   formProduct: string;
-  /** Hindi-English search term, used in the price question */
   localTerm: string;
   metaLine: string;
   keywords: (city: string) => string[];
   priceAnswer: (city: string) => string;
-  /** Replaces a base benefit that names Delhi NCR places */
   ncrBenefit?: ProductBenefitItem;
   cities: Record<CityKey, LocalCopy>;
 }
@@ -543,7 +536,6 @@ const PRODUCTS: Record<string, ProductTemplate> = {
   },
 };
 
-// Base product copy that names Delhi NCR places is left off the city pages.
 const NCR = /delhi|gurgaon|gurugram|noida|ncr/i;
 
 function buildCityPage(productKey: string, cityKey: CityKey): ProductPageConfig {
@@ -624,7 +616,6 @@ function buildCityPage(productKey: string, cityKey: CityKey): ProductPageConfig 
 
 export const CITY_KEYS = Object.keys(CITIES) as CityKey[];
 
-/** Keyed by slug, e.g. "invisible-grills/lucknow" */
 export const CITY_PAGES: Record<string, ProductPageConfig> = Object.fromEntries(
   Object.keys(PRODUCTS).flatMap((product) =>
     CITY_KEYS.map((city) => [`${product}/${city}`, buildCityPage(product, city)]),

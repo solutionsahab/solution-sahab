@@ -1,4 +1,3 @@
-// File: src/components/layout/Footer.tsx
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +10,6 @@ export function Footer() {
   return (
     <footer className="w-full ">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Top Row: Brand & Direct Phone / WhatsApp */}
         <div className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start lg:items-end border-b border-neutral-300">
           <div className="lg:col-span-7">
             <Link
@@ -31,7 +29,7 @@ export function Footer() {
             <p className="text-sm text-neutral-600 max-w-md m-0 leading-relaxed">
               Manufacturer and installer of AISI 316 invisible balcony grills,
               pleated mosquito mesh, honeycomb partitions, and weather screens
-              across Delhi NCR.
+              across India, based in Delhi NCR.
             </p>
           </div>
 
@@ -53,9 +51,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Middle Row: 4-Column Hairline Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 divide-y sm:divide-y-0 sm:divide-x divide-neutral-300 border-b border-neutral-300">
-          {/* Column 1: Systems */}
           <div className="lg:col-span-4 py-8 sm:pr-8">
             <h3 className="text-xs font-mono uppercase tracking-widest text-neutral-500 m-0 mb-4">
               Our Products
@@ -104,7 +100,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 2: Navigation */}
           <div className="lg:col-span-3 py-8 sm:px-8">
             <h3 className="text-xs font-mono uppercase tracking-widest text-neutral-500 m-0 mb-4">
               Know About US
@@ -123,6 +118,11 @@ export function Footer() {
               <li>
                 <Link className="py-[3px] -my-[3px] hover:underline underline-offset-4" href="/our-team">
                   Installation Team
+                </Link>
+              </li>
+              <li>
+                <Link className="py-[3px] -my-[3px] hover:underline underline-offset-4" href="/where-we-work">
+                  Where We Work
                 </Link>
               </li>
               <li>
@@ -148,7 +148,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Offices */}
           <div className="lg:col-span-5 py-8 sm:pl-8">
             <h3 className="text-xs font-mono uppercase tracking-widest text-neutral-500 m-0 mb-4">
               Locations - Delhi NCR
@@ -174,7 +173,6 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
         <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
           <p className="m-0">
             © {new Date().getFullYear()} {FACTS.brandName}. All rights reserved.
