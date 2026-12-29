@@ -1,9 +1,6 @@
-// File: src/lib/blog.ts
-// Blog posts verified from https://solutionsahab.com (live Article JSON-LD + card copy).
-// Body sections are written from facts already published on Solution Sahab product pages:
-// no specs, prices or claims have been added that do not appear on the site.
 import { PRODUCT_DETAILS } from "@/lib/products";
 import { ASSETS } from "@/lib/constants";
+import { isPublished, unlinkSlugs } from "@/lib/post-schedule";
 
 export interface BlogImage {
   src: string;
@@ -11,34 +8,1027 @@ export interface BlogImage {
 }
 
 export interface BlogSection {
-  /** Rendered as the article's h2 */
   heading: string;
   paragraphs: string[];
-  /** Optional bullet list; supports [Label](/internal-link) and **bold** */
   items?: string[];
+  ordered?: boolean;
 }
 
 export interface BlogPost {
   slug: string;
-  /** Clean heading text (h1) */
   title: string;
-  /** Shorter <title> for search results when title + brand runs past ~60 chars */
   seoTitle?: string;
-  /** Live meta description (exposed as the published excerpt) */
   description: string;
-  /** ISO timestamp as published on the live site */
   datePublished: string;
-  /** Pre-rendered display date (avoids locale mismatch) */
   dateLabel: string;
+  dateUpdated?: string;
+  language?: "hi-Latn";
   image?: BlogImage;
-  /** Additional post images (only if published on the live post) */
   images?: BlogImage[];
-  /** Product this post should be internally linked to */
   relatedProductSlug: string;
   sections: BlogSection[];
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: "balcony-se-kabutar-kaise-bhagaye",
+    seoTitle: "Balcony Se Kabutar Kaise Bhagaye | Solution Sahab",
+    title: "Balcony Se Kabutar Kaise Bhagaye: Aasan aur Sahi Tarike",
+    description: "Kabutar baar baar balcony mein aate hain? Ghosla, ande, gandagi aur jaali: kya karein, kya na karein, sab kuch aasan Hinglish mein.",
+    language: "hi-Latn",
+    datePublished: "2027-01-23T06:30:00.000Z",
+    dateLabel: "23 January 2027",
+    image: {
+      src: ASSETS.PHOTOS.INVISIBLE_GRILLS.HERO,
+      alt: "Apartment ki balcony, saamne khula view",
+    },
+    relatedProductSlug: "invisible-grills",
+    sections: [
+      {
+        heading: "Kabutar aapki balcony hi kyun chunte hain",
+        paragraphs: [
+          "Kabutar ko teen cheezein chahiye: baithne ki sapaat jagah, chhupne ka kona aur shaanti. Jis balcony mein koi roz nahi jaata aur purana saamaan rakha hai, wahan yeh teeno mil jaati hain. Isliye shuruaat kisi kharche se nahi, safai se hoti hai.",
+        ],
+      },
+      {
+        heading: "Pehle do hafte yeh karein",
+        paragraphs: [
+          "Roz karna zaroori hai. Ek din karke chhod denge to kabutar wapas aa jaayenge.",
+        ],
+        items: [
+          "Purane dabbe, toota furniture aur khaali gamle hata dein",
+          "Tinke dikhte hi saaf karein, ghosla banne ka intezaar na karein",
+          "Daana daalna band karein, aur padosiyon se bhi baat karein",
+          "Gamle ki plate aur balti mein paani jama na hone dein",
+          "Subah ki chai balcony mein piyein. Insaan ka aana jaana sabse sasta upaay hai",
+        ],
+      },
+      {
+        heading: "Ghosle mein ande ya bachche hon to",
+        paragraphs: [
+          "Ghosle ko uthakar doosri jagah na rakhein. [Toronto Wildlife Centre](https://www.torontowildlifecentre.com/wildlife-emergency-rescue-hotline/conflicts-with-wildlife/common-pigeon-problems/pigeons-nesting-on-balcony/) ke mutabik thodi si jagah badalne par bhi maa-baap ghosla chhod sakte hain, aur unke bina bachche nahi bachte. Bachche aam taur par chaar hafte se kam mein udd jaate hain.",
+          "Tab tak baaki balcony saaf rakhein. Unke jaate hi usi din jagah saaf karein, kyunki kabutar wahin dobara ande de sakte hain. Samajh na aaye to kisi animal welfare group ko phone karein.",
+        ],
+      },
+      {
+        heading: "Beet saaf karne ka sahi tarika",
+        paragraphs: [
+          "Sookhi beet par jhaadu na lagayein. Uski dhool saans mein jaane se phephdon ka infection ho sakta hai. America ki health agency [CDC](https://www.cdc.gov/niosh/histoplasmosis/prevention/elimination-and-engineering-controls.html) pehle geela karne ki salaah deti hai.",
+        ],
+        items: [
+          "Bachchon ko, aur jinhe asthma hai unhe, door rakhein",
+          "Mask aur dastane pehnein",
+          "Paani mein thoda saabun milakar chhidkein aur achhi tarah bheegne dein",
+          "Utha kar thaili mein band karein, phir farsh dho lein",
+        ],
+      },
+      {
+        heading: "Jaali kab lagwayein",
+        paragraphs: [
+          "Do teen hafte ki safai ke baad bhi kabutar aate rahein, to pigeon net sabse seedha upaay hai. Net chhoti jaali wali ho aur kas kar lagi ho. Dheeli net mein pakshi phans jaate hain. AC ke outdoor unit ke pankhe ke saamne net na aaye.",
+        ],
+      },
+      {
+        heading: "Kya invisible grill kabutar rokti hai",
+        paragraphs: [
+          "Poori tarah nahi. [Invisible grill](/invisible-grills) bachchon aur pets ko girne se bachane ke liye banti hai. Taaron par baithna kabutar ke liye mushkil hota hai, lekin beech ki jagah se woh andar aa sakta hai. Bachchon ki suraksha bhi chahiye aur kabutar bhi rokne hain, to grill aur net dono ki zaroorat pad sakti hai.",
+        ],
+      },
+      {
+        heading: "Aksar pooche jaane wale sawaal",
+        paragraphs: [],
+        items: [
+          "**Kabutar AC par baithte hain, kya karein?** Upar ki jagah saaf rakhein aur unit ke peeche ka gap net se band karein. Hawa ke raaste khule rakhein.",
+          "**Kya kabutar wapas aate hain?** Haan, khaaskar jahan unhone bachche paale hon. Kuch hafte tak nazar rakhein.",
+          "**Kya zeher ya chipakne wali cheez lagana theek hai?** Nahi. Yeh pakshiyon ke liye bahut dardnaak hai, aur bachchon aur pets ke liye bhi khatarnak hai.",
+        ],
+      },
+      {
+        heading: "Humse poochein",
+        paragraphs: [
+          "Balcony ki photo **99711 43143** par WhatsApp karein, ya [contact page](/contact-us) se bhejein. Hum bata denge ki aapko net chahiye, grill chahiye, ya sirf safai kaafi hai. English mein padhna ho to yeh dekhein: [how to stop pigeons on a balcony](/how-to-stop-pigeons-on-balcony).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ceiling-cloth-hanger-rope-change",
+    seoTitle: "Ceiling Cloth Hanger Rope Change | Solution Sahab",
+    title: "How to Change the Rope of a Ceiling Cloth Hanger",
+    description: "Rope frayed, stuck or snapped on your ceiling cloth hanger? How to pull a new one through safely, level the rod, and know when to call someone.",
+    datePublished: "2027-01-21T06:30:00.000Z",
+    dateLabel: "21 January 2027",
+    image: {
+      src: ASSETS.PHOTOS.CLOTH_HANGER.BALCONY,
+      alt: "Ceiling cloth hanger with pulleys and ropes on a balcony",
+    },
+    relatedProductSlug: "ceiling-cloth-hanger",
+    sections: [
+      {
+        heading: "Change it before it snaps",
+        paragraphs: [
+          "The rope wears out long before the steel pipes do. It rubs on the pulley in the same place every day, and sun and damp do the rest. Changing a worn rope is simple, because the old one can pull the new one through. Once it has snapped you have to thread every pulley by hand, close to the ceiling.",
+        ],
+      },
+      {
+        heading: "Signs that it is time",
+        paragraphs: [],
+        items: [
+          "Fluff or broken threads where the rope passes the pulley",
+          "The rope has gone stiff, flat or shiny",
+          "One end of the rod hangs lower, even after you level it",
+          "The rod drops a little by itself after you tie it",
+        ],
+      },
+      {
+        heading: "What to buy",
+        paragraphs: [
+          "Take a piece of the old rope to the shop. The new one should be the same thickness, because a thicker rope jams in the pulley and a thinner one slips off the wheel. Choose a braided rope and not a twisted one, and ask for one that is meant for outdoor use. Buy a little more than the old length.",
+        ],
+      },
+      {
+        heading: "Step by step",
+        ordered: true,
+        paragraphs: [
+          "Do one rod at a time and leave the others as they are, so that you always have a pattern to copy.",
+        ],
+        items: [
+          "Take all the clothes off and lower the rod fully",
+          "Photograph the path of the rope: over which wheel, and in which direction",
+          "Untie the end at the rod. Keep hold of the other end near the wall hook",
+          "Put the old end and the new end tip to tip and wrap them tightly with thin tape. Keep the joint slim enough to pass over the wheel",
+          "Pull the old rope slowly from the other side until the new one comes through every pulley",
+          "Remove the tape and tie the new rope to the rod with the same knot as before",
+          "Repeat for the second end of the rod",
+          "Level the rod, tie it off at the hook, and test it with two or three light clothes before a full load",
+        ],
+      },
+      {
+        heading: "Stay off the stool near the railing",
+        paragraphs: [
+          "Many hangers are fixed right above the balcony railing. A stool there puts your waist above the rail. If you cannot reach a pulley from inside the balcony with both feet on a steady ladder, stop and call someone. No rope is worth that risk. If your railing is low as well, read [what to do about a low railing](/balcony-railing-too-low).",
+        ],
+      },
+      {
+        heading: "If the rod is still not right",
+        paragraphs: [],
+        items: [
+          "**It jams halfway:** the rope has jumped off its wheel, or the tape left something sticky behind",
+          "**It squeaks:** wipe the wheel and see whether it turns freely. Oil attracts dust and can stain clothes",
+          "**It tilts again and again:** the two ropes are stretching differently. Change both, not only the worn one",
+          "**The wheel is cracked:** a new rope will wear out quickly on it. Replace the pulley first",
+          "**The ceiling bracket moves:** stop using the hanger until the anchor has been checked",
+        ],
+      },
+      {
+        heading: "Make the next rope last longer",
+        paragraphs: [
+          "Spread wet clothes along the whole rod, and keep heavy items such as bedsheets near the ropes and not in the middle. Our [ceiling cloth hangers](/ceiling-cloth-hanger) are rated for about 5 kg of wet clothes on each rod. Lower the rod to load it, and do not pull on wet clothes to bring it down.",
+        ],
+      },
+      {
+        heading: "Need help",
+        paragraphs: [
+          "Send a short video of the problem to **99711 43143**, or use the [contact page](/contact-us). Show us the pulley as well as the rope.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "is-honeycomb-partition-waterproof",
+    seoTitle: "Is Honeycomb Partition Waterproof? | Solution Sahab",
+    title: "Is a Honeycomb Partition Waterproof? Where It Works",
+    description: "Honeycomb partitions in bathrooms, balconies, kitchens and AC rooms: where the fabric is happy, where it is not, and what to use there instead.",
+    datePublished: "2027-01-19T06:30:00.000Z",
+    dateLabel: "19 January 2027",
+    image: {
+      src: ASSETS.PHOTOS.HONEYCOMB.DIVIDER,
+      alt: "Honeycomb partition dividing a room",
+    },
+    relatedProductSlug: "honeycomb-partition",
+    sections: [
+      {
+        heading: "Water-repellent, not waterproof",
+        paragraphs: [
+          "The fabric in our [honeycomb partitions](/honeycomb-partition) is a polyester that repels water. A few drops roll off and can be dabbed dry. It is not made for a shower, for rain or for standing water. The cells are hollow, and water that gets inside dries slowly.",
+          "Whether it suits a room depends on how wet that spot gets.",
+        ],
+      },
+      {
+        heading: "Room by room",
+        paragraphs: [],
+        items: [
+          "**Living and dining:** yes. This is what it does best",
+          "**Bedroom:** yes. Choose blackout fabric if you want it dark",
+          "**AC room:** yes, with one limit explained below",
+          "**Bathroom:** only in a dry area well away from the shower, with good ventilation. For the shower itself use glass",
+          "**Kitchen:** fine as a divider near the dining side. Keep it away from the stove, because of heat, and grease that settles in the folds",
+          "**Balcony door, on the room side:** yes",
+          "**Open balcony:** no. Rain and sun will spoil it. An [automatic weather screen](/automatic-weather-screen) is made for that",
+          "**Pooja room:** yes, but keep lamps and incense well clear of the fabric",
+        ],
+      },
+      {
+        heading: "In an AC room",
+        paragraphs: [
+          "People use a honeycomb partition to cool half of a large hall and not all of it. The still air inside the cells slows down heat passing through, so the cooled side stays comfortable for longer.",
+          "The limit is the edges. There are small gaps at the track and at the closing side, so some cool air will leak. It will not seal like a wall and a door. For the best result, place it where the space is already narrow, and check that the AC does not blow straight at it.",
+        ],
+      },
+      {
+        heading: "Will it stop sound",
+        paragraphs: [
+          "It softens sound but does not block it. A television in the next room will be quieter, and you will still follow the conversation. If you need privacy for calls or music, you need a solid wall or a proper acoustic door.",
+        ],
+      },
+      {
+        heading: "If it gets wet",
+        paragraphs: [],
+        items: [
+          "Dab it with a dry cloth. Do not rub, and do not squeeze the cells",
+          "Leave it stretched out until it is fully dry",
+          "Keep a fan on and keep heaters and hair dryers away",
+          "Never fold it away damp. That is how marks and a stale smell start",
+        ],
+      },
+      {
+        heading: "Before you order",
+        paragraphs: [],
+        items: [
+          "Which side gets sun, and for how long?",
+          "Is there a tap, a cooler or a washing machine nearby?",
+          "Do you have a cat that likes to scratch fabric?",
+          "Where will the folded partition rest when the space is open?",
+        ],
+      },
+      {
+        heading: "Not sure about your spot",
+        paragraphs: [
+          "Send a photo of the place to **99711 43143**, or use the [contact page](/contact-us). If honeycomb is the wrong material for it, we will tell you. For cold rooms, read [honeycomb blinds for winter](/honeycomb-blinds-for-winter).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ac-outdoor-unit-behind-balcony-grill",
+    seoTitle: "AC Outdoor Unit Behind a Grill | Solution Sahab",
+    title: "AC Outdoor Unit and a Balcony Grill: Plan Both Together",
+    description: "Will a grill block your AC's outdoor unit, or lock the technician out? Airflow, service access, child safety and the right order of work.",
+    datePublished: "2027-01-17T06:30:00.000Z",
+    dateLabel: "17 January 2027",
+    image: {
+      src: ASSETS.GALLERY.GURGAON_HIGHRISE,
+      alt: "High-rise building where balconies share space with AC units",
+    },
+    relatedProductSlug: "invisible-grills",
+    sections: [
+      {
+        heading: "Three questions, one small balcony",
+        paragraphs: [
+          "The outdoor unit of a split AC often shares the balcony that you want to make safe. Before you book a grill, settle three things: can the unit breathe, can a technician reach it, and can a child climb on it?",
+        ],
+      },
+      {
+        heading: "Can it breathe",
+        paragraphs: [
+          "The unit has to push hot air away from the building. Housing-society guidance from [NoBrokerHood](https://www.nobrokerhood.com/blog/ac-installation-guidelines/) asks for at least half of the balcony's open face to stay clear. The exact gaps around the unit differ by brand, so take them from your AC manual and not from a rule of thumb.",
+          "Thin cables with 2 or 3 inches between them leave nearly the whole face open. The things that choke a unit are solid sheets, bamboo screens, thick curtains and fine net stretched right across the fan. If you need a pigeon net as well, keep it off the front of the fan.",
+        ],
+      },
+      {
+        heading: "Can it be serviced",
+        paragraphs: [],
+        items: [
+          "**Unit inside the grill:** this is the easy case. Leave room for a person to kneel beside it",
+          "**Unit on a ledge outside the grill:** find out how the technician will reach it once the opening is closed. If the only way was over the railing, that was never safe, and this is a good time to move the unit",
+          "**Replacing the unit one day:** measure its widest side and ask the engineer how it would come out. An installer can release and refit cables, but it is better to know in advance",
+          "**Pipes and wires:** show the engineer where they run, so that nobody drills into them",
+        ],
+      },
+      {
+        heading: "Can a child climb on it",
+        paragraphs: [
+          "An outdoor unit on the balcony floor is a flat, strong step, right next to the railing. A one-metre railing beside a unit that is 60 centimetres tall leaves very little for a climbing child.",
+          "If the unit cannot be moved, that is the first part of the balcony to protect, all the way to the ceiling. Check the rest with our [safety checklist](/the-ultimate-guide-to-safety-in-your-high-rise-apartment).",
+        ],
+      },
+      {
+        heading: "The right order",
+        ordered: true,
+        paragraphs: [],
+        items: [
+          "Fix the AC position with the technician and your society",
+          "Run the pipes, the drain and the power line",
+          "Fit the grill around the final position",
+          "Close the gap behind the unit against pigeons, leaving its vents free",
+        ],
+      },
+      {
+        heading: "Quick answers",
+        paragraphs: [],
+        items: [
+          "**Can the outdoor unit hang on the grill?** No. The cables and tracks are there to stop a fall and must not carry a machine that shakes.",
+          "**Will the hot air damage the cables?** The steel is not at risk from warm air. Keep the coated cables out of the direct blast if there is a choice.",
+          "**What about a window AC?** It needs its own support frame. The grill goes on the open part of the window beside it.",
+          "**Pigeons nest behind my unit.** Read [how to stop pigeons on a balcony](/how-to-stop-pigeons-on-balcony) before you close that gap, in case there are chicks.",
+        ],
+      },
+      {
+        heading: "Send us the layout",
+        paragraphs: [
+          "One photo of the unit from the side and one of the full balcony are enough. WhatsApp **99711 43143** or use the [contact page](/contact-us).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "pleated-mesh-door-not-sliding",
+    seoTitle: "Pleated Mesh Door Not Sliding | Solution Sahab",
+    title: "Pleated Mesh Door Not Sliding? Find the Fault First",
+    description: "Stiff, leaning, off its track or not closing: what each problem with a pleated mesh door means, what you can fix yourself, and what to leave alone.",
+    datePublished: "2027-01-15T06:30:00.000Z",
+    dateLabel: "15 January 2027",
+    image: {
+      src: ASSETS.PHOTOS.PLEATED_MESH.DOOR,
+      alt: "Pleated mosquito mesh fitted on an entrance door",
+    },
+    relatedProductSlug: "pleated-mesh",
+    sections: [
+      {
+        heading: "How it is meant to move",
+        paragraphs: [
+          "Knowing one thing makes most faults easy to read. Thin cords run through the folds, and they keep the handle bar upright while it slides. If the bar stays straight, the cords are doing their job and the trouble is probably dirt. If the bar leans, a cord has a problem.",
+        ],
+      },
+      {
+        heading: "It is stiff, but the bar is straight",
+        ordered: true,
+        paragraphs: [
+          "This is the common one, and you can fix it.",
+        ],
+        items: [
+          "Open the screen and vacuum the bottom track from end to end",
+          "Pick out small stones and hair with a wooden toothpick. Metal scratches the track",
+          "Wipe the track with a damp cloth and dry it",
+          "Slide the bar with your hand at the middle, not at the top",
+          "Do not oil it. Oil and dust make a paste, and the screen will be worse in a week",
+        ],
+      },
+      {
+        heading: "The bar leans to one side",
+        paragraphs: [
+          "One cord is longer than the other, or has snapped. Look along the folds for a loose thread. Do not pull it or cut it. The cords are threaded through the whole screen under tension, and a new one usually means taking the screen apart.",
+          "Until it is repaired, leave the screen in one position. Forcing it creases the folds, and then the fabric has to be replaced too.",
+        ],
+      },
+      {
+        heading: "It has come out of the track",
+        paragraphs: [
+          "Check for something hard in the channel first. If the track is clean, hold the bar upright with both hands and ease the bottom edge back in, starting at the frame side. If it comes out again the same day, the track may be bent or the frame may have moved. Small knocks from a trolley or a cycle are enough.",
+        ],
+      },
+      {
+        heading: "It does not stay shut",
+        paragraphs: [],
+        items: [
+          "Wipe the magnetic strip on both sides. A film of dust weakens the hold",
+          "Look for a gap at the top or bottom. If it is wider at one end, the door frame is no longer square",
+          "In the monsoon, check whether a wooden frame has swollen",
+          "On a windy balcony, close the glass door in a storm. Mesh is not made to hold back wind",
+        ],
+      },
+      {
+        heading: "Holes and tears",
+        paragraphs: [
+          "Cover a small hole with clear tape on both sides to keep mosquitoes out for now. Do not sew it, because the stitches stop that fold from closing. A tear along a fold tends to grow, so have it looked at soon.",
+        ],
+      },
+      {
+        heading: "Repair or replace",
+        paragraphs: [
+          "If the frame is straight and only the cord or the fabric has failed, a repair makes sense. If the frame is bent, or the same fault keeps coming back, replacing the screen may be the better choice. Ask for both options before you decide.",
+        ],
+      },
+      {
+        heading: "Show us the fault",
+        paragraphs: [
+          "A ten-second video of the screen moving tells us more than a photo. Send it to **99711 43143** or use the [contact page](/contact-us), and mention who fitted it. For normal care, see [how to clean pleated mesh](/how-to-clean-pleated-mesh).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "how-to-clean-pleated-mesh",
+    seoTitle: "How to Clean Pleated Mesh | Solution Sahab",
+    title: "How to Clean Pleated Mesh Doors and Windows",
+    description: "Clean a pleated mosquito mesh without tearing it or spoiling the folds: the right order, what to avoid, how often, and when it needs a repair.",
+    datePublished: "2027-01-13T06:30:00.000Z",
+    dateLabel: "13 January 2027",
+    image: {
+      src: ASSETS.PHOTOS.PLEATED_MESH.CASEMENT,
+      alt: "Pleated mosquito mesh fitted on a casement window",
+    },
+    relatedProductSlug: "pleated-mesh",
+    sections: [
+      {
+        heading: "Dry first, damp second",
+        paragraphs: [
+          "Most damage to [pleated mesh](/pleated-mesh) happens during cleaning. People wet the dust first, it turns into mud in the folds, and then they scrub. Take the dust off dry and the rest is easy.",
+        ],
+      },
+      {
+        heading: "Step by step",
+        ordered: true,
+        paragraphs: [
+          "You need a vacuum cleaner with a soft brush, or a soft paintbrush, and two microfibre cloths.",
+        ],
+        items: [
+          "Close the screen fully, so that the folds open out and you can reach the whole surface",
+          "Hold one hand flat behind the mesh for support",
+          "Vacuum or brush from top to bottom, then do the same from the other side",
+          "Wipe gently with a cloth that is damp but not dripping, following the folds",
+          "Let it dry completely while it is still stretched out. Folding it damp can leave marks and a smell",
+          "Finish with the bottom track. Vacuum the grit, then wipe the track dry",
+        ],
+      },
+      {
+        heading: "Kitchen grease and sticky marks",
+        paragraphs: [
+          "Mix a few drops of mild dish soap in a bowl of water. Dab the mark, wait a minute and dab again with clean water. Rubbing pushes grease into the weave and can fray it.",
+        ],
+      },
+      {
+        heading: "What to keep away from it",
+        paragraphs: [],
+        items: [
+          "Pressure washers, and strong water jets in general",
+          "Bleach, acid cleaners and thinner",
+          "Hard brushes and scouring pads",
+          "Oil or grease on the track. It holds dust and makes the screen harder to slide",
+        ],
+      },
+      {
+        heading: "How often",
+        paragraphs: [
+          "It depends on your road more than on the calendar. As a starting point, vacuum every two or three weeks in the dusty months before the monsoon and about once a month otherwise. Do the track more often than the mesh, because grit there is what usually makes a screen stiff.",
+        ],
+      },
+      {
+        heading: "A dirty screen or a broken one",
+        paragraphs: [
+          "Some problems look like dirt but are not. If the screen still behaves badly after cleaning, look for these, or go through our post on a [pleated mesh door that will not slide](/pleated-mesh-door-not-sliding):",
+        ],
+        items: [
+          "**It slides unevenly or leans to one side:** a cord inside may have loosened or snapped",
+          "**The bottom comes out of its track:** something hard may be stuck in the channel, or the frame has been knocked",
+          "**A small hole:** cover it with clear tape for now so that mosquitoes stay out, and send us a photo",
+          "**The folds have gone flat in one patch:** something has been leaning on it",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**Can I take the mesh out to wash it?** Better not. The cords are set to the right tension, and it is hard to put back evenly.",
+          "**Can torn pleated mesh be repaired?** It depends on where the tear is. Sometimes the fabric has to be replaced while the frame stays.",
+          "**Does dust block the air?** A clogged mesh does let less air through. Cleaning brings it back. See [does pleated mesh block airflow](/does-pleated-mesh-block-airflow-debunking-the-myth).",
+          "**Is a sliding mesh easier to clean?** It is flat, so yes, a little. We compare them in [pleated mesh vs sliding mesh](/pleated-mesh-vs-sliding-mesh).",
+        ],
+      },
+      {
+        heading: "Need a hand",
+        paragraphs: [
+          "Send a photo or a short video of the problem to **99711 43143**, or use the [contact page](/contact-us). Tell us who fitted the screen and roughly when.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "invisible-grill-without-roof",
+    seoTitle: "Invisible Grill Without a Roof | Solution Sahab",
+    title: "Invisible Grill Without a Roof: Open Terraces and Balconies",
+    description: "No ceiling above your balcony or terrace? The three ways steel cables can still be fixed, what half height means for children, and what to check first.",
+    datePublished: "2027-01-11T06:30:00.000Z",
+    dateLabel: "11 January 2027",
+    image: {
+      src: ASSETS.PHOTOS.INVISIBLE_GRILLS.ROOFTOP,
+      alt: "Steel cables along the edge of an open rooftop terrace",
+    },
+    relatedProductSlug: "invisible-grills",
+    sections: [
+      {
+        heading: "The problem with open sky",
+        paragraphs: [
+          "A cable needs something solid at both ends. On a normal balcony that is easy: one track goes on the parapet or floor and the other on the ceiling. A top-floor balcony or a terrace has no ceiling, so the first question is what will hold the upper end.",
+          "It can be done. It needs a frame, and the frame decides how the finished grill looks and what it can do.",
+        ],
+      },
+      {
+        heading: "Three ways to do it",
+        paragraphs: [],
+        items: [
+          "**Posts with a top rail:** steel or aluminium posts stand on the parapet and carry a rail. Cables run up from the parapet to that rail. This suits most terraces",
+          "**Wall to wall:** where there are two strong side walls close together, cables can run sideways between them. A child can climb sideways cables like a ladder, so we do not suggest this for families with small children",
+          "**An overhead frame:** if you are planning a pergola or a [retractable roof](/retractable-roof), its beam can take the upper track. Plan both together",
+        ],
+      },
+      {
+        heading: "Why the rail must be stiff",
+        paragraphs: [
+          "One tight cable pulls gently on the rail. Forty of them together pull hard. If the rail or the posts are too light, the rail bends in the middle and the cables there go slack. When you compare quotes for an open terrace, ask about the posts and the rail before you ask about the cable.",
+        ],
+      },
+      {
+        heading: "Half height or full height",
+        paragraphs: [
+          "On a balcony with a roof, cables close the opening completely. On an open terrace there is always a top edge, so somebody can climb over it. How high it should go depends on who uses the terrace.",
+        ],
+        items: [
+          "**Adults only:** a rail that brings the total height to a comfortable level above the parapet may be enough",
+          "**Small children:** go higher, keep the cables vertical, and keep furniture away from the edge",
+          "**Cats:** a half-height grill will not hold a cat. It needs a closed top or net. See [balcony safety for cats](/balcony-safety-for-cats)",
+          "**Monkeys:** they climb over. Removing food helps more than extra height",
+        ],
+      },
+      {
+        heading: "Check the parapet first",
+        paragraphs: [],
+        items: [
+          "Tap the plaster. A hollow sound means the surface may not hold an anchor",
+          "Look for loose coping stones on top. Fix those before anything stands on them",
+          "Find out where the waterproofing layer is. Fixing into the side of the parapet is usually safer than drilling through the terrace floor",
+          "Measure the parapet from the finished floor, not from the slab. See [what to do if a railing is too low](/balcony-railing-too-low)",
+        ],
+      },
+      {
+        heading: "Common questions",
+        paragraphs: [],
+        items: [
+          "**Will wind damage it?** Air passes between cables, so there is far less push than on glass or sheet. The posts still have to be anchored for an open site.",
+          "**Can I add a roof later?** Yes. Tell the engineer now, so that the posts are placed where the roof will need them.",
+          "**Do I need permission for a terrace?** Ask. A terrace is often shared property even when only one family uses it. Our [permission guide](/invisible-grill-society-permission) has a message to copy.",
+        ],
+      },
+      {
+        heading: "What to send us",
+        paragraphs: [
+          "Send one photo along the parapet and one from the middle of the terrace, with a rough length for each side, to **99711 43143** or through the [contact page](/contact-us).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "balcony-safety-rented-flat-without-drilling",
+    seoTitle: "Balcony Safety Without Drilling | Solution Sahab",
+    title: "Balcony Safety in a Rented Flat, Without Drilling",
+    description: "Living on rent with a toddler or a cat? What really works without drilling, what only looks safe, and how to get a yes from your landlord.",
+    datePublished: "2027-01-09T06:30:00.000Z",
+    dateLabel: "9 January 2027",
+    image: {
+      src: ASSETS.PHOTOS.INVISIBLE_GRILLS.GREEN_VIEW,
+      alt: "Apartment balcony overlooking trees",
+    },
+    relatedProductSlug: "invisible-grills",
+    sections: [
+      {
+        heading: "The honest position",
+        paragraphs: [
+          "We fit grills for a living, and a proper grill needs drilling. Nothing that is only stuck, tied or clamped to a balcony should be trusted to stop a falling child. What you can do without a drill is keep the child away from the edge, and that works well if you do it properly.",
+        ],
+      },
+      {
+        heading: "Make the door the barrier",
+        paragraphs: [
+          "In a rented flat the balcony door is your best safety product, and it is already there.",
+        ],
+        items: [
+          "Keep it locked, not just closed. Check that the latch works from inside",
+          "If the latch is within a child's reach, ask the landlord to let you add a second one higher up. It is two small screws in a door, which is an easier yes than holes in a wall",
+          "Hang something on the handle that makes a noise when the door opens",
+          "Move beds, sofas and tables away from low windows",
+        ],
+      },
+      {
+        heading: "Things people try",
+        paragraphs: [],
+        items: [
+          "**Netting tied to the railing:** useful for closing gaps between bars and stopping toys falling. It does not make the railing higher",
+          "**Tension poles between floor and ceiling:** sold for cat nets. They can work for a calm cat if they are fitted tightly and checked every week. Not for children",
+          "**Adhesive hooks and tape:** heat, dust and rain weaken them, and you will not know until they fail",
+          "**A row of heavy planters:** this makes things worse. It gives a child a step",
+          "**Bamboo or fabric screens:** they hide the drop and stop nothing",
+        ],
+      },
+      {
+        heading: "Asking the landlord",
+        paragraphs: [
+          "Most landlords refuse because they imagine damage. Answer that before they raise it. You could write:",
+          "We have a small child and would like a safety grill of thin steel cables on the balcony. It needs a line of small holes inside the balcony, which can be filled and painted when we leave. We will take society permission and share photos before and after. If you prefer, the grill can stay for your next tenant.",
+          "That last line often helps, because a safe balcony makes a flat easier to rent to a family.",
+        ],
+      },
+      {
+        heading: "Put these in writing",
+        paragraphs: [],
+        items: [
+          "Who pays, and whether any part comes off the rent",
+          "Whether the grill stays or goes at the end",
+          "Who fills the holes",
+          "Who calls the installer if a cable loosens",
+        ],
+      },
+      {
+        heading: "If you are still looking for a flat",
+        paragraphs: [
+          "Add the balcony to your checklist. Measure the railing, check for a wide ledge, and see whether the balcony door locks. [Our note on low railings](/balcony-railing-too-low) tells you what height to look for. It is much easier to ask for a grill before you sign than after.",
+        ],
+      },
+      {
+        heading: "When you have permission",
+        paragraphs: [
+          "Send photos and a copy of what was agreed to **99711 43143**, or use the [contact page](/contact-us). The [society permission guide](/invisible-grill-society-permission) covers the second approval you may need.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "balcony-railing-too-low",
+    seoTitle: "Balcony Railing Too Low? | Solution Sahab",
+    title: "Balcony Railing Too Low? How to Check and What to Do",
+    description: "How high a balcony railing should be in India, how to measure yours correctly, why it may have become lower, and safe ways to raise the protection.",
+    datePublished: "2027-01-07T06:30:00.000Z",
+    dateLabel: "7 January 2027",
+    image: {
+      src: ASSETS.TYPOLOGIES.HIGH_RISE,
+      alt: "High-rise apartment building with open balconies",
+    },
+    relatedProductSlug: "invisible-grills",
+    sections: [
+      {
+        heading: "The number to compare with",
+        paragraphs: [
+          "India's National Building Code 2016 says parapets and handrails on balconies, terraces and verandahs should be at least 1.0 metre high and not more than 1.2 metres, measured from the finished floor. [The Tribune](https://www.tribuneindia.com/news/archive/features/balconies-can-t-be-death-traps-712184) quotes the clause and points out that states can have their own rules. Haryana's 2017 code, for example, treats taller buildings differently.",
+          "One metre is about 3 feet 3 inches. Many people are surprised when they measure their own.",
+        ],
+      },
+      {
+        heading: "Measure it the right way",
+        paragraphs: [],
+        items: [
+          "Start at the surface you stand on, not at the slab edge outside",
+          "Measure to the top of the rail in at least three places",
+          "If there is a ledge, a raised kerb or a low wall a child can stand on, measure again from the top of it. That second number is the one that matters for a child",
+        ],
+      },
+      {
+        heading: "Why a railing gets lower over the years",
+        paragraphs: [
+          "The railing stays where it is, but the floor comes up. New tiles laid over old ones, a wooden deck or artificial grass can take away several centimetres. So can a row of planters, because a child standing on one has gained the whole height of the pot.",
+          "If your railing was only just high enough when the flat was new, one renovation may have changed that.",
+        ],
+      },
+      {
+        heading: "Fixes, from free to permanent",
+        paragraphs: [],
+        items: [
+          "**Clear the edge today:** no chairs, planters, boxes or drying stands within reach of the railing",
+          "**Take out the raised deck:** at least in the strip next to the railing",
+          "**Raise the railing:** a fabricator can add a second rail above the first. The old posts then carry more load, so they need checking before anything is welded on",
+          "**Close the space above it:** an [invisible grill](/invisible-grills) runs from the railing or parapet up to the ceiling. The height of the railing then matters much less, because there is no open space left above it",
+          "**No ceiling above you:** read [invisible grill without a roof](/invisible-grill-without-roof)",
+        ],
+      },
+      {
+        heading: "The shake test",
+        paragraphs: [
+          "Height is only half of it. Hold the top rail with both hands and push and pull firmly while standing well back. A sound railing does not move at the base. If it does, or if you see rust or cracked plaster around the posts, keep everybody off the balcony until it is repaired. Do not fix anything new to a loose railing.",
+        ],
+      },
+      {
+        heading: "Whose job is it",
+        paragraphs: [
+          "In a new building, write to the builder with your measurements and photos, and ask which building code was applied. In an older one, raise it with your society, since other flats probably have the same railing. You can still protect your own family in the meantime.",
+          "This is general information and not legal advice.",
+        ],
+      },
+      {
+        heading: "Ask for a second look",
+        paragraphs: [
+          "Send a photo with a measuring tape held against the railing to **99711 43143**, or use the [contact page](/contact-us). If there are children at home, start with our [balcony safety checklist](/the-ultimate-guide-to-safety-in-your-high-rise-apartment).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "can-invisible-grills-be-cut",
+    seoTitle: "Can Invisible Grills Be Cut? | Solution Sahab",
+    title: "Can Invisible Grills Be Cut? Strength and Theft, Explained",
+    description: "Yes, with the right tool, and that is on purpose. What it means for theft, fire escape, weight and children, and when to choose something else.",
+    datePublished: "2027-01-05T06:30:00.000Z",
+    dateLabel: "5 January 2027",
+    image: {
+      src: ASSETS.PHOTOS.INVISIBLE_GRILLS.CABLE_CLOSEUP,
+      alt: "Close view of the steel cables in an invisible grill",
+    },
+    relatedProductSlug: "invisible-grills",
+    sections: [
+      {
+        heading: "Yes, and it is meant to be possible",
+        paragraphs: [
+          "An invisible grill can be cut with a proper wire cutter. We hand one over with every installation, because in a fire your family may need to get out, or a rescuer may need to get in, through that opening. A welded iron grill does not give you that option.",
+          "Kitchen scissors or a knife will not do it. The cables are made of many steel strands twisted together, 2.5 mm or 3 mm thick.",
+        ],
+      },
+      {
+        heading: "What this means for theft",
+        paragraphs: [
+          "If the emergency cutter works for you, a similar tool works for a thief. An invisible grill slows someone down and makes a quiet entry harder, but it is a fall barrier and should not be sold as a security door.",
+          "So think about how someone would reach the opening.",
+        ],
+        items: [
+          "**High floors with no ledge or pipe nearby:** entry from the balcony is unlikely, and fall safety is the real need",
+          "**Ground floor, first floor, or beside a staircase, terrace or parapet:** choose [aluminium security mesh](/aluminum-mesh-partition), which is made as a lockable door or window",
+          "**Low floors with small children:** use both. A lock for the door, and cables for the open part of the balcony",
+        ],
+      },
+      {
+        heading: "How much weight it can hold",
+        paragraphs: [
+          "Our cables are rated for more than 400 kgf. That number describes a straight pull along one cable. It is not the weight you can hang on the grill.",
+          "When you push a tight cable sideways, the pull inside it rises to several times your push. The tracks and anchors have to take that load too, which is why the condition of the concrete matters as much as the cable. Use the grill as a safety barrier. Do not lean on it for exercise, tie a swing to it or hang planters from it.",
+        ],
+      },
+      {
+        heading: "Can a child push the cables apart",
+        paragraphs: [
+          "Cables move slightly when pressed. That is normal, and it is the reason we recommend 2-inch spacing for toddlers: a small movement still leaves a small gap. If a child can spread two cables easily, the grill is too loose and needs attention.",
+        ],
+      },
+      {
+        heading: "Checks you can do at home",
+        paragraphs: [],
+        items: [
+          "Press several cables gently with one finger. They should feel the same",
+          "Look at both ends of the cables for broken strands",
+          "Look at the tracks for gaps, cracks or loose screws",
+          "Keep the cutter in one fixed place, known to every adult and out of a child's reach",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**Are invisible grills safe from thieves?** They are a hurdle, not a lock. On an easy-to-reach opening, use a lockable product.",
+          "**Is an invisible grill as strong as an iron grill?** They are strong in different ways. Iron is rigid. Cables flex and stay up under a push. Our [comparison with a normal grill](/invisible-grill-vs-normal-grill) has the details.",
+          "**What happens if one cable is cut?** The others stay in place, but the gap there becomes too wide to be safe. Keep children away until that cable is replaced.",
+          "**Can a monkey or a dog bite through it?** We have no reason to expect it with steel cable, but teeth can damage the clear coating. Have it looked at if you see marks.",
+        ],
+      },
+      {
+        heading: "Not sure which you need",
+        paragraphs: [
+          "Tell us your floor and send a photo taken from outside, so that we can see how reachable the opening is. If you are new to the subject, start with the [complete guide to invisible grills](/invisible-grills-everything-you-need-to-know). WhatsApp **99711 43143** or use the [contact page](/contact-us).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "invisible-grill-society-permission",
+    seoTitle: "Invisible Grill Society Permission | Solution Sahab",
+    title: "Society Permission for an Invisible Grill: How to Ask",
+    description: "Do you need society or RWA permission for an invisible grill? What to check, what to attach, a message you can copy, and what to do if they refuse.",
+    datePublished: "2027-01-03T06:30:00.000Z",
+    dateLabel: "3 January 2027",
+    image: {
+      src: ASSETS.PHOTOS.INVISIBLE_GRILLS.CURVED_BALCONY,
+      alt: "Curved balcony on a high-rise with thin cables that are hard to see",
+    },
+    relatedProductSlug: "invisible-grills",
+    sections: [
+      {
+        heading: "Do you need permission",
+        paragraphs: [
+          "Usually it is wise to ask, even where nobody tells you to. A balcony is yours to use, but the outside of the building is often covered by society rules. We cannot give you one answer for Delhi, Mumbai or Bangalore, because it depends on your own building: its approved plan, its bye-laws and what the committee has already allowed.",
+          "This page is practical advice from an installer and not legal advice. If there is a dispute, speak to a lawyer who knows your state's rules.",
+        ],
+      },
+      {
+        heading: "What committees worry about",
+        paragraphs: [
+          "Most objections are about one of these, and each has an answer you can prepare.",
+        ],
+        items: [
+          "**The look of the building:** cables are hard to see from the ground, and the tracks can match the window frames",
+          "**Drilling:** they want to know it will not damage waterproofing or a neighbour's ceiling",
+          "**Fire safety:** the cables can be cut in seconds with the emergency cutter",
+          "**Everyone doing it differently:** a fixed track colour and spacing for the whole society solves this",
+          "**Closing the balcony:** a grill does not turn it into a room, because air and rain still come through",
+        ],
+      },
+      {
+        heading: "Before you write to them",
+        paragraphs: [],
+        items: [
+          "Ask the office for the written rule on balconies, grills and facade changes",
+          "Look around the building. If someone already has an invisible grill, ask how they got approval",
+          "Take a photo of your balcony from the ground",
+          "Get the track colour, spacing and fixing method from your installer in writing",
+        ],
+      },
+      {
+        heading: "A message you can copy",
+        paragraphs: [
+          "Dear Committee, I would like to fit a safety grill of thin steel cables on the balcony of flat number ____, because we have a small child at home. The cables are almost invisible from outside, and the tracks will be ____ in colour to match the window frames. Nothing will project outside the balcony line.",
+          "The installer will drill only inside our balcony, during the hours you allow. The cables can be cut quickly in an emergency. I have attached a photo, the specification and the installer's details. Please confirm your approval by email, along with any conditions.",
+        ],
+      },
+      {
+        heading: "If the answer is no",
+        paragraphs: [
+          "Ask politely which rule it is based on, and ask for that in writing. Often the objection is to iron grills, and the committee has not seen a cable grill. Our [invisible grill guide](/invisible-grills-everything-you-need-to-know) is a simple page to share with them. Offer to show a sample, or suggest that they fix one standard design for everyone.",
+          "If they still refuse, do not go ahead and hope. In the meantime, the steps in our [balcony safety checklist](/the-ultimate-guide-to-safety-in-your-high-rise-apartment) reduce the risk without any drilling.",
+        ],
+      },
+      {
+        heading: "If you rent",
+        paragraphs: [
+          "You need two approvals: your landlord's and, usually, the society's. Agree in writing on who pays, whether the grill stays when you leave, and who repairs the drill holes if it does not.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**Is an invisible grill allowed in Mumbai or Bangalore?** Many buildings there have them, but approval is given building by building. Ask your own society.",
+          "**Is verbal approval enough?** Get it by email. Committees change.",
+          "**Can the builder refuse?** In a new project the builder's maintenance office may handle requests until the society takes over. Ask them the same questions.",
+          "**Do windows need permission too?** If the grill can be seen from outside, treat it the same way.",
+        ],
+      },
+      {
+        heading: "Details for your request",
+        paragraphs: [
+          "At the measuring visit, ask the engineer to note the track colour, spacing and cable thickness on your quote, so that you can attach it to your request. Call or WhatsApp **99711 43143**, or use the [contact page](/contact-us).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "how-to-stop-pigeons-on-balcony",
+    seoTitle: "How to Stop Pigeons on a Balcony | Solution Sahab",
+    title: "How to Stop Pigeons Coming to Your Balcony",
+    description: "Why pigeons choose your balcony, what to do about nests and droppings, and when you need a net, a grill or neither. Start with the free steps.",
+    datePublished: "2027-01-01T06:30:00.000Z",
+    dateLabel: "1 January 2027",
+    image: {
+      src: ASSETS.PHOTOS.INVISIBLE_GRILLS.FACADE,
+      alt: "Apartment block with open and protected balconies",
+    },
+    relatedProductSlug: "invisible-grills",
+    sections: [
+      {
+        heading: "Why they picked your balcony",
+        paragraphs: [
+          "Pigeons come from cliff-nesting birds, and a balcony ledge looks a lot like a cliff. They want a flat place to land, a sheltered corner and nobody around. A balcony that is used every day is less attractive than one used for storage.",
+          "That is good news, because the first steps cost nothing. Prefer Hinglish? Read [balcony se kabutar kaise bhagaye](/balcony-se-kabutar-kaise-bhagaye).",
+        ],
+      },
+      {
+        heading: "The first two weeks",
+        paragraphs: [
+          "Pigeons are stubborn about a place they like. Doing these every day matters more than doing them well once.",
+        ],
+        items: [
+          "Clear away boxes, old furniture and empty pots that give shelter",
+          "Sweep off twigs as soon as they appear, before a nest is finished",
+          "Stop all feeding, and ask the neighbours on both sides to do the same",
+          "Empty plant saucers and buckets, so there is no water",
+          "Use the balcony. Morning tea there helps more than a plastic owl",
+        ],
+      },
+      {
+        heading: "If there are eggs or chicks",
+        paragraphs: [
+          "Do not move the nest. [Toronto Wildlife Centre](https://www.torontowildlifecentre.com/wildlife-emergency-rescue-hotline/conflicts-with-wildlife/common-pigeon-problems/pigeons-nesting-on-balcony/) explains that the parents may abandon it if it is shifted even a few feet, and that chicks cannot survive without them. Chicks usually fly in under four weeks.",
+          "Keep the rest of the balcony clean while you wait. Once they have gone, clear the spot the same day, because the parents may start again. If you are unsure, call a local animal welfare group before you touch anything.",
+        ],
+      },
+      {
+        heading: "Cleaning the droppings safely",
+        paragraphs: [
+          "Do not sweep dry droppings. The dust can carry a fungus that causes a lung infection, and the [US health agency CDC](https://www.cdc.gov/niosh/histoplasmosis/prevention/elimination-and-engineering-controls.html) advises wetting them first.",
+        ],
+        items: [
+          "Keep children, and anyone with asthma or weak immunity, away",
+          "Wear gloves and a well-fitting mask",
+          "Spray with water and a little soap, and wait until everything is soaked",
+          "Scoop it into a bag, tie the bag, then wash the floor",
+          "For a thick layer that has built up over months, hire a cleaning service",
+        ],
+      },
+      {
+        heading: "When a net is the right answer",
+        paragraphs: [
+          "If pigeons still come after two or three weeks of this, close the opening. A net with a small mesh, stretched tight across the whole front, is the product made for birds. Loose nets are a problem of their own, since birds get tangled in them. Leave space around the AC unit so that air can move and a technician can reach it.",
+        ],
+      },
+      {
+        heading: "Where an invisible grill fits in",
+        paragraphs: [
+          "An [invisible grill](/invisible-grills) is made to stop people and pets falling. Thin, tight cables are awkward to land on, which may put some birds off. But a pigeon can still get through a gap it is determined to use, and nobody should sell you a grill as a pigeon solution.",
+          "If you have both problems, use a grill across the front for safety and a net where the birds actually sit, such as the AC ledge. Our [grill vs pigeon net comparison](/invisible-grill-vs-pigeon-net) goes through each case.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**How do I stop pigeons sitting on the AC?** Clean the top, close the gap behind the unit with net, and leave its air vents open. More in [AC unit behind a balcony grill](/ac-outdoor-unit-behind-balcony-grill).",
+          "**How do I keep them away from a window?** Remove whatever they stand on. A sloping piece fixed on the ledge gives them nowhere flat to rest.",
+          "**Will they come back?** They may try, especially if they raised chicks there. Keep sweeping for a few weeks after they leave.",
+          "**Do you fit pigeon nets?** Send a photo to **99711 43143** or use the [contact page](/contact-us), and we will tell you what your balcony needs.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "balcony-safety-for-cats",
+    seoTitle: "Balcony Safety for Cats | Solution Sahab",
+    title: "Balcony Safety for Cats: Gaps, Kittens and Open Windows",
+    description: "Cats do fall from balconies. What a study of 119 falls found, how wide a gap is safe, and how to choose between a grill, a net and a closed door.",
+    datePublished: "2026-12-30T06:30:00.000Z",
+    dateLabel: "30 December 2026",
+    image: {
+      src: ASSETS.PHOTOS.INVISIBLE_GRILLS.FULL_HEIGHT,
+      alt: "Balcony closed from floor to ceiling with thin steel cables",
+    },
+    relatedProductSlug: "invisible-grills",
+    sections: [
+      {
+        heading: "Cats fall more often than people think",
+        paragraphs: [
+          "Good balance does not protect a cat that jumps at a bird, slips on a wet rail or falls asleep on a ledge. Vets see it often enough to have a name for it: high-rise syndrome.",
+          "One [study of 119 cats](https://pubmed.ncbi.nlm.nih.gov/15363762/) treated after such falls found that about six in ten were younger than one year, and that falls were more common in the warmer months. The average height was four storeys. Most of the cats that reached the clinic survived, but nearly half had broken limbs.",
+        ],
+      },
+      {
+        heading: "How wide a gap is safe",
+        paragraphs: [
+          "Forget the body and look at the head. If a cat can push its head through, the rest can usually follow. For an adult cat, cables 2 inches apart are a sensible choice. At 3 inches a slim cat may get through.",
+          "Kittens are different. A small kitten can pass through a 2-inch gap, so until it has grown, keep the balcony door shut or add a fine mesh to the lower part.",
+        ],
+      },
+      {
+        heading: "Grill, net or mesh",
+        paragraphs: [],
+        items: [
+          "**Invisible grill, 2-inch spacing:** holds up to a cat that leans, jumps or climbs, and you keep the view. It has to run all the way up, because a cat will simply climb over half a barrier",
+          "**Netting:** closes smaller gaps and suits kittens. Check it often, since claws and sun wear it out",
+          "**Mosquito mesh:** not a barrier. A determined cat can tear it or push it out of its track",
+          "**Both together:** cables for strength, with net on the lower part while the cat is small",
+        ],
+      },
+      {
+        heading: "Places a cat finds before you do",
+        paragraphs: [],
+        items: [
+          "The space under the bottom rail of the railing",
+          "The gap where the railing meets the side wall",
+          "The AC ledge, which leads to the neighbour's balcony",
+          "The bathroom window that is always left a little open",
+          "The top of a cupboard or a washing machine that brings the open part within one jump",
+        ],
+      },
+      {
+        heading: "Before the grill is fitted",
+        paragraphs: [
+          "Keep the cat in a closed room during the work, with the door marked so that nobody opens it. When the job is done, check every gap with your fist, including the corners, before you let the cat out. Stay with it for the first few days, as cats test anything new.",
+        ],
+      },
+      {
+        heading: "If your cat falls",
+        paragraphs: [
+          "Take it to a vet at once, even if it walks away. Injuries to the chest and jaw are not always visible. Carry it on something flat, and do not wait to see how it feels in the morning.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**Do cats climb invisible grills?** Thin vertical cables give little to hold on to, but a playful cat may still try. That is why the grill should reach the ceiling.",
+          "**Will my cat chew the cables?** Some do. The steel is not the worry, but check the clear coating and offer something else to chew.",
+          "**Is it safe for dogs?** The same 2-inch spacing suits most dogs. For very small breeds and puppies, treat them like kittens.",
+          "**What does it cost?** It depends on your balcony and your location. See [what decides the price](/invisible-grill-price-per-sq-ft).",
+        ],
+      },
+      {
+        heading: "Show us your balcony",
+        paragraphs: [
+          "Send photos and your cat's age to **99711 43143** or through the [contact page](/contact-us). We will point out the gaps, including any that need net and not cables.",
+        ],
+      },
+    ],
+  },
   {
     slug: "invisible-grill-disadvantages",
     seoTitle: "Invisible Grill Disadvantages | Solution Sahab",
@@ -104,7 +1094,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "6. It is not a clothes line",
         paragraphs: [
-          "The cables are tensioned for safety. Hanging heavy pots, wet clothes or decorations on them is not what they are for. If the balcony is also your drying space, a [ceiling cloth hanger](/ceiling-cloth-hanger) keeps clothes up and out of the way.",
+          "The cables are tensioned for safety. Hanging heavy pots, wet clothes or decorations on them is not what they are for. If the balcony is also your drying space, a [ceiling cloth hanger](/ceiling-cloth-hanger) keeps clothes up and out of the way. If you already have one, see [how to change its rope](/ceiling-cloth-hanger-rope-change).",
         ],
       },
       {
@@ -125,7 +1115,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [],
         items: [
           "**Are invisible grills worth it?** If your main need is fall safety on a high floor without losing the view, yes. If you need a lockable barrier or mosquito protection, you need a different product or a combination.",
-          "**Can thieves cut invisible grills?** Marine-grade 316 cables take a proper cutting tool and effort, so they are a real deterrent. For an opening that must lock, use [aluminium security mesh](/aluminum-mesh-partition).",
+          "**Can thieves cut invisible grills?** Marine-grade 316 cables take a proper cutting tool and effort, so they are a real deterrent. For an opening that must lock, use [aluminium security mesh](/aluminum-mesh-partition). More in [can invisible grills be cut](/can-invisible-grills-be-cut).",
           "**Do invisible grills rust?** Genuine AISI 316 does not rust in normal Delhi NCR weather. Read [our honest answer on rust](/are-invisible-grills-rust-proof).",
           "**How do I get a quote?** Call or WhatsApp **99711 43143** with balcony photos and rough width and height, or use the [contact page](/contact-us).",
         ],
@@ -364,7 +1354,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Frequently asked questions",
         paragraphs: [],
         items: [
-          "**Are honeycomb blinds and honeycomb partitions the same thing?** They are the same cellular fabric. A blind covers a window or door, and a partition divides a room. We make both.",
+          "**Are honeycomb blinds and honeycomb partitions the same thing?** They are the same cellular fabric. A blind covers a window or door, and a partition divides a room. We make both. For bathrooms and balconies, read [is a honeycomb partition waterproof](/is-honeycomb-partition-waterproof).",
           "**Will it fit my existing door frame?** Yes. It is retrofitted onto existing frames, ceiling tracks or window reveals, spans up to 14 feet and runs on a 3 mm threshold track.",
           "**Is it useful in summer too?** Yes. The same air cells keep radiant heat out of rooms with large glass, which can lower AC load by up to 25 to 30%.",
           "**How do I get a quote?** Call or WhatsApp **99711 43143**. We bring fabric swatches to your home and give a written quote. Or use the [contact page](/contact-us).",
@@ -604,7 +1594,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Frequently asked questions",
         paragraphs: [],
         items: [
-          "**Can an invisible grill stop pigeons completely?** No, and anyone who promises that is overselling it. It discourages perching but is designed for fall safety.",
+          "**Can an invisible grill stop pigeons completely?** No, and anyone who promises that is overselling it. It discourages perching but is designed for fall safety. See [how to stop pigeons on a balcony](/how-to-stop-pigeons-on-balcony).",
           "**Is a pigeon net safe for children?** It is not built to take a child's weight, so do not rely on it for fall safety.",
           "**Does an invisible grill block the view like a net?** No. That is the main reason families choose it.",
           "**What are the downsides of invisible grills?** We list them honestly in [invisible grill disadvantages](/invisible-grill-disadvantages).",
@@ -766,9 +1756,10 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "invisible-grill-price-per-sq-ft",
     seoTitle: "Invisible Grill Price per Sq Ft | Solution Sahab",
     title: "Invisible Grill Price per Sq Ft: What Decides It",
-    description: "What decides the invisible grill price per sq ft in Delhi NCR: cable thickness, spacing, track finish, size and access, and how to get a written quote.",
+    description: "Why two balconies of the same size get different invisible grill quotes, how to compare quotes fairly, and what to send us for an estimate.",
     datePublished: "2026-11-02T06:30:00.000Z",
     dateLabel: "2 November 2026",
+    dateUpdated: "2026-12-30T06:30:00.000Z",
     image: {
       src: ASSETS.PHOTOS.INVISIBLE_GRILLS.CABLE_CLOSEUP,
       alt: "Close-up of stainless steel invisible grill cables",
@@ -776,74 +1767,72 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedProductSlug: "invisible-grills",
     sections: [
       {
-        heading: "The short answer",
+        heading: "Why there is no rate on this page",
         paragraphs: [
-          "[Invisible grills](/invisible-grills) are priced per square foot of the opening you want covered. The rate depends on the cable thickness (2.5 mm or 3 mm), the spacing (2-inch child-safe or 3-inch), the track finish and how easy the opening is to reach. Our engineer measures on site and gives you a written quote before any work starts.",
+          "[Invisible grills](/invisible-grills) are charged by the square foot, but the rate is not the same for every home. Where you live, which floor you are on, the cable, the spacing and the surface we drill into all change it. Any single figure here would be wrong for most people reading it, so we measure first and then give you a written quote.",
+          "What we can do is show you what moves the rate, so that no quote surprises you.",
         ],
       },
       {
-        heading: "How to work out your area",
-        paragraphs: [
-          "Measure the width of the opening and the height you want covered, both in feet, and multiply them. For example, a balcony front 10 feet wide with 5 feet from the railing to the ceiling is about 50 sq ft. Add any side openings the same way. This gives you a rough area to start with. The final figure comes from our laser measurement.",
-        ],
-      },
-      {
-        heading: "What changes the rate per sq ft",
+        heading: "What moves the rate up or down",
         paragraphs: [],
         items: [
-          "**Cable thickness:** 2.5 mm or 3 mm AISI 316 stainless steel",
-          "**Spacing:** a 2-inch (50 mm) gap uses more cable than a 3-inch gap, and it is the right choice for toddlers and pets",
-          "**Track finish:** the aluminium top and bottom tracks come in different finishes",
-          "**Access:** a balcony you can reach from inside is simpler than a high outer face or a curved, wrap-around front",
-          "**Size and number of openings:** the total area, and whether we are doing one balcony or the whole flat",
+          "**Your location:** travel, transport of tracks and the length of the job differ between a flat in Delhi and one in another state",
+          "**Spacing:** a 2-inch gap needs about one and a half times as many cables as a 3-inch gap over the same height",
+          "**Cable thickness:** 2.5 mm or 3 mm",
+          "**Shape:** a straight balcony is simpler than a curved or wrap-around front, where the track has to follow the bend",
+          "**Access:** some openings can be reached from inside the balcony, others only from the outer face",
+          "**Surface:** sound concrete is quick to fix into. Loose plaster, stone cladding or a cracked parapet needs more work",
+          "**Size of the job:** the visit and the setting up take similar effort for one small window or a whole flat",
         ],
       },
       {
-        heading: "What your quote should include",
-        paragraphs: [],
-        items: [
-          "A laser measurement visit with wire and track samples",
-          "AISI 316 marine-grade stainless steel cables, each tested for over 400 kgf",
-          "Aluminium top and bottom tracks",
-          "Clean fitting with dust-controlled tools",
-          "An emergency wire cutter for fire safety",
-          "A signed 5-year anti-rust warranty card",
-        ],
-      },
-      {
-        heading: "Why some quotes look much cheaper",
+        heading: "Measuring your own opening",
         paragraphs: [
-          "Every invisible grill looks the same on the day it is fitted. A low quote usually saves money on something you cannot see. Ask any installer to put these in writing:",
+          "Take the width and the height you want covered, in feet, and multiply them. A balcony front 10 feet wide, with 5 feet between the railing and the ceiling, is about 50 sq ft. Add the side openings in the same way.",
+          "This is only a rough area for a first conversation. The final figure comes from the laser measurement at the visit.",
+        ],
+      },
+      {
+        heading: "Comparing two quotes for the same balcony",
+        paragraphs: [
+          "Finished grills look alike from across the room, so a lower quote is hard to judge by eye. Ask each installer for the same six things in writing, then compare.",
         ],
         items: [
-          "**Steel grade:** AISI 316, not a cheaper grade that can stain and rust",
-          "**Cable thickness:** the actual millimetres, not just \"heavy duty\"",
-          "**Spacing:** 2 inches if you have young children",
-          "**Warranty:** a signed card with the years written on it",
-          "**Emergency cutter:** included or not",
+          "The steel grade, written on the quote and not only spoken",
+          "The cable thickness in millimetres, and whether that includes the coating",
+          "The spacing in inches",
+          "Whether tracks, fixing, transport and tax are inside the rate",
+          "The warranty: how many years, what it covers and who honours it",
+          "Whether an emergency cutter is handed over",
         ],
       },
       {
-        heading: "Invisible grill vs normal grill cost",
+        heading: "Invisible grill or iron grill: the cost over time",
         paragraphs: [
-          "A welded iron grill can cost less on day one, but it needs repainting and rust repairs for as long as you own it. We compare the two fully in [invisible grill vs normal grill](/invisible-grill-vs-normal-grill).",
+          "A basic welded iron grill can cost less on the first day. It then needs scraping and repainting for as long as you own it, and rust marks on the floor are common after a few monsoons. An invisible grill has no paint to renew. Our full [comparison with a normal grill](/invisible-grill-vs-normal-grill) goes through strength, view and fire safety as well, and the [complete guide](/invisible-grills-everything-you-need-to-know) explains what a cable grill can and cannot do.",
+        ],
+      },
+      {
+        heading: "What to send for a quick estimate",
+        paragraphs: [
+          "WhatsApp these to **99711 43143** and we can guide you before anyone visits:",
+        ],
+        items: [
+          "One photo of each opening from inside, and one from below if you can get it",
+          "Rough width and height",
+          "Your city and floor number",
+          "Who the grill is for: a toddler, a cat, an elderly parent, or general safety",
         ],
       },
       {
         heading: "Frequently asked questions",
         paragraphs: [],
         items: [
-          "**Why don't you publish one fixed price?** Two balconies of the same size can need different cable, spacing and access. A written quote after measurement is the only honest price.",
-          "**Can I get an estimate before the visit?** Yes. WhatsApp photos of each opening with a rough width and height to **99711 43143** and we will guide you.",
-          "**Is the price the same for windows?** Windows are priced the same way, by area. See [invisible grills for windows](/invisible-grill-for-windows).",
-          "**Which areas do you cover?** Delhi, Noida, Greater Noida, Gurugram, Ghaziabad and Faridabad.",
-          "**How do I book a measurement?** Call or WhatsApp **99711 43143**, or use the [contact page](/contact-us).",
-        ],
-      },
-      {
-        heading: "Get your written quote",
-        paragraphs: [
-          "Call or WhatsApp **+91 99711 43143** or book a laser measurement through the [contact page](/contact-us). See finished balconies in the [gallery](/gallery).",
+          "**Is an invisible grill expensive?** It usually costs more than plain iron on day one and less to look after. Whether that is worth it depends on how much the view and the upkeep matter to you.",
+          "**Are windows charged differently from balconies?** They are measured the same way, by area. A few small windows can work out higher per square foot than one large balcony.",
+          "**Which areas do you cover?** We work across India, with Delhi NCR as our base. See [where we work](/where-we-work).",
+          "**Does the site visit commit me to anything?** No work starts until you have a written quote and agree to it.",
         ],
       },
     ],
@@ -1290,7 +2279,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [],
         items: [
           "**316 marine-grade stainless steel cables** (2.5 mm or 3.0 mm) with a twisted multi-strand core inside a UV-stabilised nylon casing",
-          "**More than 400 kgf tensile capacity per run**, verified under NABL-certified static proof testing",
+          "**More than 400 kgf tensile capacity per run**",
           "**50 mm (2-inch) pitch** for homes with children and pets, or 75 mm (3-inch) for standard perimeters",
           "**6063-T6 aluminium frames** with AkzoNobel powder coating in Charcoal, White, Bronze or Silver",
           "**Hilti or Fischer stainless anchoring** at 200 mm centres",
@@ -1544,7 +2533,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [],
         items: [
           "**316 marine-grade stainless steel cables** (2.5 mm or 3.0 mm) with a twisted multi-strand core and UV-stabilised nylon casing",
-          "**More than 400 kgf tensile capacity per run**, verified under NABL-certified static proof testing",
+          "**More than 400 kgf tensile capacity per run**",
           "**50 mm (2-inch) pitch** for homes with children and pets, or 75 mm (3-inch) for standard perimeters",
           "**6063-T6 aluminium frames** with AkzoNobel powder coating in Charcoal, White, Bronze or Silver",
           "**Hilti or Fischer stainless anchoring** at 200 mm centres",
@@ -1588,7 +2577,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Frequently asked questions",
         paragraphs: [],
         items: [
-          "**Are invisible grills strong enough for a high-rise in Greater Faridabad?** Yes. Each cable run carries more than 400 kgf of tensile capacity, verified under NABL-certified testing.",
+          "**Are invisible grills strong enough for a high-rise in Greater Faridabad?** Yes. Each cable run carries more than 400 kgf of tensile capacity.",
           "**What spacing is safe for small children?** We recommend a 50 mm (2-inch) pitch for homes with young children and pets.",
           "**Will the grill rust in the monsoon?** We use 316 marine-grade stainless steel and give a signed 5-Year Anti-Rust Warranty.",
           "**Can I get them on windows and staircases too?** Yes. We install on balconies, windows, staircases, terraces and other openings.",
@@ -1739,7 +2728,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Specification we install on rooftops",
         paragraphs: [
-          "Every cable is 316 marine-grade stainless steel with a twisted multi-strand core inside a non-yellowing, UV-stabilised nylon membrane casing. Each run carries more than 400 kgf of tensile capacity, verified under NABL-certified static proof testing. The aluminium frame is finished in AkzoNobel powder coating (Charcoal, White, Bronze or Silver) to match existing UPVC or aluminium parapet rails.",
+          "Every cable is 316 marine-grade stainless steel with a twisted multi-strand core inside a non-yellowing, UV-stabilised nylon membrane casing. Each run carries more than 400 kgf of tensile capacity. The aluminium frame is finished in AkzoNobel powder coating (Charcoal, White, Bronze or Silver) to match existing UPVC or aluminium parapet rails.",
         ],
         items: [
           "**Spacing:** 50 mm (2-inch) for homes with young children, cats and birds; 75 mm (3-inch) for standard perimeter demarcation",
@@ -1779,9 +2768,10 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "invisible-grill-in-dwarka-expressway-gurgaon",
     seoTitle: "Invisible Grill on Dwarka Expressway | Solution Sahab",
     title: "Invisible Grill on Dwarka Expressway: What High-Floor Owners Ask",
-    description: "Balcony and window grills for the new towers on Dwarka Expressway, Gurgaon. What we fit, how the visit works, and what to check first.",
+    description: "Just got possession on Dwarka Expressway? When to fit an invisible grill, whom to ask for permission, and which work should come first.",
     datePublished: "2026-05-11T06:30:00.000Z",
     dateLabel: "11 May 2026",
+    dateUpdated: "2026-12-30T06:30:00.000Z",
     image: {
       src: ASSETS.PHOTOS.INVISIBLE_GRILLS.BALCONY_SUNSET,
       alt: "High-rise balcony fitted with invisible grill cables",
@@ -1789,55 +2779,54 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedProductSlug: "invisible-grills",
     sections: [
       {
-        heading: "Balcony safety along Dwarka Expressway",
+        heading: "Possession first, then the balcony",
         paragraphs: [
-          "Dwarka Expressway in Gurgaon is lined with new condominium towers and builder floors where the balcony is the most used part of the flat and also the most exposed. Open railings are a risk for children and pets, and upper floors are open to birds and monkeys.",
-          "An [invisible grill](/invisible-grills) closes that risk without adding a welded iron cage to the facade. Our teams cover the Dwarka Expressway corridor, including sectors 84, 85, 88, 89, 90, 91, 92, 93, 99A, 103, 106, 107, 108, 109, 110, 110A, 111, 112 and 113, with a measurement before you commit to anything.",
+          "Dwarka Expressway has many new towers. If you have just received your keys, the first question is about timing: should the grill go in before the family moves, or later?",
+          "If a small child or a pet will live there, have it fitted before you move in. The flat is empty, the drilling disturbs nobody, and there is no gap between the first night and a safe balcony.",
         ],
       },
       {
-        heading: "The specification we install",
+        heading: "The right order of work",
+        ordered: true,
         paragraphs: [
-          "Every cable is 316 marine-grade stainless steel with a twisted multi-strand core inside a non-yellowing, UV-stabilised nylon membrane casing, which resists coastal salt mist and urban photochemical smog. Each run carries more than 400 kgf of tensile capacity and is verified under NABL-certified static proof testing.",
-          "The aluminium frame is 6063-T6 extruded profile in a choice of Charcoal, White, Bronze or Silver, powder coated to match UPVC and aluminium balcony frames already on the building.",
+          "A new flat usually has several teams coming in. This order avoids doing anything twice:",
         ],
         items: [
-          "**Spacing:** 50 mm (2-inch) for flats with young children, cats and birds, 75 mm (3-inch) for standard perimeter work",
-          "**Anchoring:** Hilti or Fischer stainless mechanical expansion bolts into RCC beams, lintels and parapet slabs at 200 mm centres",
-          "**Deflection:** under 15 mm of movement under 120 kg of force",
-          "**Warranty:** signed 5-Year Anti-Rust Warranty card at handover",
+          "Finish the snag list with the builder, especially cracks or water seepage near the balcony",
+          "Complete any false ceiling, tiling or stone work on the balcony",
+          "Fit the balcony door or window frames if you are changing them",
+          "Fix the invisible grill",
+          "Add [pleated mesh](/pleated-mesh) on the door behind it for mosquitoes",
+          "Leave the final coat of paint for the end, so that the drill marks are covered",
         ],
       },
       {
-        heading: "What you gain, and what you do not lose",
+        heading: "Permission when there is no society yet",
         paragraphs: [
-          "The cables are thin enough to read as almost nothing from inside the flat, so the sky view, daylight and airflow on the balcony stay as they were. That is the difference people notice first when they compare the finished work with a conventional grill.",
-          "In daily use the system needs nothing: no scraping, no repainting and no rust treatment through the monsoon, because 316-grade alloy does not corrode the way mild steel does.",
-          "For emergencies, the cables can be cleanly severed in about 15 seconds with the wire cutter kit supplied at handover, giving a clear exit or rescue access.",
+          "In a new project the residents' association may not have been formed. Ask the builder's facility or maintenance office instead, and get the reply by email. Also ask whether drilling into the balcony slab affects any builder warranty on waterproofing. It is an easy question to forget and an awkward one to raise later.",
+          "Our [guide to society permission](/invisible-grill-society-permission) has a message you can copy.",
         ],
       },
       {
-        heading: "Suitable for more than apartment balconies",
-        paragraphs: [
-          "The same system is used wherever a large opening has to be made safe without being closed up.",
-        ],
+        heading: "Questions from high-floor owners",
+        paragraphs: [],
         items: [
-          "Apartment balconies and terraces on Dwarka Expressway towers",
-          "French windows and floor-to-ceiling glazing",
-          "Duplex stairwell voids and internal atrium shafts",
-          "Open terraces that need protection from monkeys and pigeons",
+          "**Does wind make the cables hum?** A tight, evenly set grill should stay quiet in normal wind. If one cable starts to vibrate, it may need tightening, so tell us",
+          "**Should we cover every balcony?** Start with the ones a child can reach alone. Utility balconies get missed, and they often hold things to climb on",
+          "**What about large windows?** A window that opens low down needs the same care as a balcony. See [invisible grills for windows](/invisible-grill-for-windows)",
+          "**Can we do half now and half later?** Yes, although one visit for the whole flat is simpler for everyone",
         ],
       },
       {
-        heading: "From measurement to handover in four stages",
+        heading: "Where we work on the Expressway",
         paragraphs: [
-          "A certified Solution Sahab technician visits promptly with a digital Leica laser distance meter to measure beam levels and load substrates. Profiles are then CNC-cut at our Nilothi facility so no cutting is done on your floor, and the cables are tensioned on site to a 110 Nm load. The job closes with manual lateral pull-tests, the wire cutting shears and the signed warranty card.",
+          "We cover the Dwarka Expressway corridor, including sectors 84, 85, 88, 89, 90, 91, 92, 93, 99A, 103, 106, 107, 108, 109, 110, 110A, 111, 112 and 113.",
         ],
       },
       {
-        heading: "Get a site measurement on Dwarka Expressway",
+        heading: "What to send us",
         paragraphs: [
-          "Call us on 99711 43143 or send your floor plan through the [contact page](/contact-us). Full system details, materials and applications are on the [invisible grills page](/invisible-grills), and [pleated mesh](/pleated-mesh) can be added to the same balcony for insect protection.",
+          "Your floor plan is enough to start. Mark the balconies and windows you are worried about and send it on WhatsApp to **99711 43143** or through the [contact page](/contact-us). Tell us your moving date too, so that the measuring visit can be planned around it.",
         ],
       },
     ],
@@ -1994,7 +2983,7 @@ export const BLOG_POSTS: BlogPost[] = [
         items: [
           "**Cable:** 316 marine-grade stainless steel, 2.5 mm or 3.0 mm outer diameter",
           "**Spacing:** 50 mm (2-inch) recommended for homes with young children, cats and birds; 75 mm (3-inch) for standard perimeter demarcation",
-          "**Load:** more than 400 kgf tensile capacity, checked under NABL-certified static proof testing",
+          "**Load:** more than 400 kgf tensile capacity",
           "**Frame:** 6063-T6 extruded aluminium with concealed snap-on covers",
         ],
       },
@@ -2113,9 +3102,10 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "invisible-grills-in-golf-course-extension-road-gurgaon",
     seoTitle: "Invisible Grill, Golf Course Extn Road | Solution Sahab",
     title: "Invisible Grill on Golf Course Extension Road: Balconies That Stay Open",
-    description: "Condo and builder-floor balcony grills along Golf Course Extension Road, Gurgaon. Specs, spacing, and a visit.",
+    description: "Living in the flat already? How to plan an invisible grill for a large or furnished balcony on Golf Course Extension Road, Gurgaon.",
     datePublished: "2026-06-16T06:30:00.000Z",
     dateLabel: "16 June 2026",
+    dateUpdated: "2026-12-30T06:30:00.000Z",
     image: {
       src: ASSETS.HERO_IMAGE_HOME,
       alt: "Condo balcony grill with the city view intact",
@@ -2123,55 +3113,55 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedProductSlug: "invisible-grills",
     sections: [
       {
-        heading: "Balcony safety along Golf Course Extension Road",
+        heading: "Fitting a grill in a home you already live in",
         paragraphs: [
-          "Gurgaon's Golf Course Extension Road is lined with condominium towers and builder floors where the balcony is the most used part of the flat and also the most exposed. Open railings are a risk for children and pets, and upper floors are open to birds and monkeys.",
-          "An [invisible grill](/invisible-grills) closes that risk without adding a welded iron cage to the facade. Our teams cover Gurgaon, including the DLF phases, Golf Course Road and Sohna Road corridors, with a measurement before you commit to anything.",
+          "A balcony that is already finished, with decking, planters, lights and seating, raises a practical question. A child has started climbing or a cat has joined the family, you know you need a grill, and you want to know how much of the balcony will be disturbed.",
+          "The answer depends on a few things you can check yourself before the visit.",
         ],
       },
       {
-        heading: "The specification we install",
-        paragraphs: [
-          "Every cable is 316 marine-grade stainless steel with a twisted multi-strand core inside a non-yellowing, UV-stabilised nylon membrane casing, which resists coastal salt mist and urban photochemical smog. Each run carries more than 400 kgf of tensile capacity and is verified under NABL-certified static proof testing.",
-          "The aluminium frame is 6063-T6 extruded profile in a choice of Charcoal, White, Bronze or Silver, powder coated to match UPVC and aluminium balcony frames already on the building.",
-        ],
+        heading: "What to look at on your balcony",
+        paragraphs: [],
         items: [
-          "**Spacing:** 50 mm (2-inch) for flats with young children, cats and birds, 75 mm (3-inch) for standard perimeter work",
-          "**Anchoring:** Hilti or Fischer stainless mechanical expansion bolts into RCC beams, lintels and parapet slabs at 200 mm centres",
-          "**Deflection:** under 15 mm of movement under 120 kg of force",
-          "**Warranty:** signed 5-Year Anti-Rust Warranty card at handover",
+          "**The ceiling:** a false ceiling or wooden cladding hides the slab. The top track has to be fixed to the concrete behind it",
+          "**The floor edge:** decking or artificial grass near the railing may need to be lifted along one strip",
+          "**The railing:** with a glass railing, decide whether the cables start above it or run from floor to ceiling",
+          "**The corners:** wrap-around balconies need a post or a bend where two sides meet",
+          "**The AC unit:** make sure a technician can still reach it afterwards",
         ],
       },
       {
-        heading: "What you gain, and what you do not lose",
+        heading: "Large openings",
         paragraphs: [
-          "The cables are thin enough to read as almost nothing from inside the flat, so the sky view, daylight and airflow on the balcony stay as they were. That is the difference people notice first when they compare the finished work with a conventional grill.",
-          "In daily use the system needs nothing: no scraping, no repainting and no rust treatment through the monsoon, because 316-grade alloy does not corrode the way mild steel does.",
-          "For emergencies, the cables can be cleanly severed in about 15 seconds with the wire cutter kit supplied at handover, giving a clear exit or rescue access.",
+          "Wide balconies in condominium towers and the double-height stairwells in duplexes need more thought than a standard front. Tall cables flex more than short ones when pushed, so the engineer may suggest an extra support part of the way up. Ask to see where it would sit, because it is the one part of the grill you will notice.",
         ],
       },
       {
-        heading: "Suitable for more than apartment balconies",
+        heading: "Keeping the look of the building",
         paragraphs: [
-          "The same system is used wherever a large opening has to be made safe without being closed up.",
+          "Tracks come in Charcoal, White, Bronze or Silver. Pick the shade closest to your window frames and not to your walls, since the frames are what people see from below. If your society has facade rules, send the shade with your request. Our [guide to society permission](/invisible-grill-society-permission) has a message you can use.",
         ],
+      },
+      {
+        heading: "Preparing for the day",
+        paragraphs: [],
         items: [
-          "Apartment balconies and terraces on the Extension Road towers",
-          "French windows and floor-to-ceiling glazing",
-          "Duplex stairwell voids and internal atrium shafts",
-          "Open terraces that need protection from monkeys and pigeons",
+          "Move plants, furniture and rugs at least a few feet back from the opening",
+          "Roll up electrical cables and take down string lights",
+          "Keep children and pets away from the balcony until the last cable is tight",
+          "Plan for drilling noise, and check the hours your society allows it",
         ],
       },
       {
-        heading: "From measurement to handover in four stages",
+        heading: "Specification",
         paragraphs: [
-          "A certified Solution Sahab technician visits promptly with a digital Leica laser distance meter to measure beam levels and load substrates. Profiles are then CNC-cut at our Nilothi facility so no cutting is done on your floor, and the cables are tensioned on site to a 110 Nm load. The job closes with manual lateral pull-tests, the wire cutting shears and the signed warranty card.",
+          "We use stainless steel cables of 2.5 mm or 3 mm with a clear nylon coating, in 6063-T6 aluminium tracks. The spacing is 2 inches for homes with young children or cats, and 3 inches otherwise. Each cable is rated for more than 400 kgf. An emergency cutter and a signed 5-year anti-rust warranty card are handed over at the end.",
         ],
       },
       {
-        heading: "Get a site measurement in Gurgaon",
+        heading: "Talk to us",
         paragraphs: [
-          "Call us on 99711 43143 or send your floor plan through the [contact page](/contact-us). Full system details, materials and applications are on the [invisible grills page](/invisible-grills), and [pleated mesh](/pleated-mesh) can be added to the same balcony for insect protection.",
+          "Send a photo of the balcony as it is now, furniture included, to **99711 43143** or through the [contact page](/contact-us). We cover Golf Course Road, the DLF phases and Sohna Road as well. For the basics, start with the [complete guide to invisible grills](/invisible-grills-everything-you-need-to-know).",
         ],
       },
     ],
@@ -2234,9 +3224,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "are-invisible-grills-rust-proof",
     title: "Do Invisible Grills Rust? An Honest Answer",
-    description: "SS316 cables, coastal air, monsoon years: what rusts, what does not, and the monthly wipe that keeps grills bright.",
+    description: "Stainless steel resists rust but is not immune to it. What causes brown marks on invisible grill cables, how to check yours, and how to clean them.",
     datePublished: "2025-03-08T06:30:00.000Z",
     dateLabel: "8 March 2025",
+    dateUpdated: "2026-12-30T06:30:00.000Z",
     image: {
       src: ASSETS.PHOTOS.INVISIBLE_GRILLS.CABLE_CLOSEUP,
       alt: "Close-up of stainless steel invisible grill cables and fixing bar",
@@ -2244,53 +3235,70 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedProductSlug: "invisible-grills",
     sections: [
       {
-        heading: "Are invisible grills rust-proof?",
+        heading: "The short answer",
         paragraphs: [
-          "Invisible grills have become an essential safety feature for modern homes, high-rise apartments and commercial buildings. They provide uncompromised security without blocking your view, making them a popular choice over traditional iron grills. The common concern among homeowners is whether invisible grills rust over time, since rust can weaken the strength of a grill and affect both durability and safety.",
-          "Yes, invisible grills are highly resistant to rust and corrosion because of their stainless steel (SS316 grade) construction. Unlike iron grills that rust when exposed to moisture, oxygen and air pollution, invisible grills are engineered to remain corrosion- for years, even in harsh weather conditions.",
+          "Good stainless steel cables do not rust the way an iron grill does, but no steel is completely rust-proof. The honest word is rust-resistant. How long they stay clean depends on the grade of steel, the condition of the coating, the air around your building and whether anyone wipes them down.",
         ],
       },
       {
-        heading: "What makes invisible grills rust-resistant",
+        heading: "Why stainless steel stays bright",
         paragraphs: [
-          "Four things work together to keep the cables rust-.",
+          "Stainless steel contains chromium. When it meets air, the chromium forms a very thin layer on the surface that keeps water and oxygen away from the iron underneath. Scratch it and the layer forms again, as long as the surface is clean and can dry.",
+          "Trouble starts where the layer cannot repair itself: under wet dirt, around salt, or beside another metal that is already rusting.",
+        ],
+      },
+      {
+        heading: "Grade 304 and grade 316",
+        paragraphs: [
+          "Both are stainless. Grade 316 also contains molybdenum, which helps it resist salt and chemical pollution. That is why 316 is the usual choice near the sea and for cables that live outdoors for years. Ask for the grade to be written on your quote and your warranty card.",
+          "A fridge magnet will not settle the question. Drawing steel into thin wire can make even good stainless slightly magnetic.",
+        ],
+      },
+      {
+        heading: "Brown marks that are not real damage",
+        paragraphs: [
+          "Light brown streaks near the coast are often what engineers call tea staining. The [Australian Stainless Steel Development Association](https://www.assda.asn.au/blog/141-preventing-coastal-corrosion-tea-staining) describes it as a surface discolouration that does not affect the strength of the steel, and says it is most common within about five kilometres of the surf.",
+          "Inland, a common cause is iron dust. When someone grinds or welds an iron railing nearby, tiny particles land on the cables and rust there. The stain belongs to the dust, and it usually wipes away.",
+        ],
+      },
+      {
+        heading: "A five-minute check",
+        paragraphs: [
+          "Do this twice a year, once before the monsoon and once after it.",
         ],
         items: [
-          "**High-quality stainless steel (SS316):** marine-grade stainless steel commonly used in shipbuilding and industrial structures for its high corrosion resistance",
-          "**Anti-rust coating:** each cable is coated with a protective layer that prevents oxidation and rust formation",
-          "**Weather and humidity resistance:** withstands heavy rain, extreme heat and high humidity levels, making it ideal for any climate",
-          "**Non-iron material:** avoids iron components that are prone to rusting, ensuring maximum durability and long-lasting shine",
+          "Look at the ends of the cables, where they enter the track. Problems show there first",
+          "Run a dry cloth along a few cables and see whether brown comes off",
+          "Look for cuts or bubbles in the clear coating, where water can sit against the steel",
+          "Check the screws and anchors as well as the cables",
+          "Press a few cables lightly. They should all feel equally tight",
         ],
       },
       {
-        heading: "Do invisible grills rust in coastal areas?",
-        paragraphs: [
-          "Living in coastal cities means dealing with high humidity, salty air and frequent rains, all of which accelerate metal corrosion. Traditional iron grills often develop rust within months, leading to frequent repairs and repainting.",
-          "Invisible grills are designed for coastal areas. The SS316 stainless steel used in their construction is resistant to saltwater corrosion, ensuring long-lasting performance even in humid environments.",
-        ],
-      },
-      {
-        heading: "How to maintain the rust-free quality",
-        paragraphs: [
-          "While invisible grills are designed to be rust-proof, simple maintenance extends their lifespan. Cleaning once a month helps retain the original shine and strength for years.",
-        ],
+        heading: "Cleaning without causing damage",
+        paragraphs: [],
         items: [
-          "**Regular cleaning:** wipe the grills with a damp cloth to remove dust and pollutants",
-          "**Mild soap for deep cleaning:** avoid harsh chemicals that could damage the protective coating",
-          "**Check for scratches or damage:** if the coating is scratched, consider a protective touch-up to maintain rust resistance",
-          "**Avoid excessive force:** unnecessary pressure or sharp objects can cause surface damage",
+          "**Every month or so:** wipe the cables with a soft damp cloth, then let them dry",
+          "**For grease or city grime:** use a little mild dish soap in water, and rinse it off",
+          "**Keep away:** bleach, bathroom acid and tile cleaner, steel wool and wire brushes",
+          "**During building work:** cover the grill if anyone is cutting or welding metal close by",
         ],
       },
       {
-        heading: "Why invisible grills beat iron grills",
+        heading: "When to call the installer",
         paragraphs: [
-          "Iron grills rust, look bulky and need sanding, priming and repainting every few years. Invisible grills keep clear, open views without obstructing sunlight or air circulation, remain rust-free with minimal upkeep, and can withstand up to 400 kg of force, making them highly secure for homes with kids and pets.",
+          "Call if a brown mark returns in the same place after cleaning, if you can see broken strands, or if one cable is looser than its neighbours. Do not tighten or sand a cable yourself.",
+          "Our installations come with a signed 5-year anti-rust warranty card. Send a close photo to **99711 43143** or through the [contact page](/contact-us) and we will tell you whether it is a stain or something that needs a visit.",
         ],
       },
       {
-        heading: "Looking for a rust-proof safety solution?",
-        paragraphs: [
-          "At Solution Sahab, we provide premium-quality [invisible grills](/invisible-grills) designed to enhance security without compromising on style. Contact us today at 99711 43143 or through the [contact page](/contact-us) for maximum security with zero rust issues.",
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        items: [
+          "**Do invisible grills rust in the rain?** Rain alone is not the problem. It helps by washing dust off. Dirt that stays wet for weeks is worse.",
+          "**Are they suitable for coastal cities?** Yes, with grade 316 and regular washing. Expect to clean them more often than someone inland.",
+          "**How long do invisible grills last?** It depends on the grade, the fixing and the care they get, so be careful with anyone who promises a fixed number of decades. Ask what the warranty covers instead.",
+          "**Does an iron grill last longer?** Iron can last for many years too, but only if it is scraped and repainted. See [invisible grill vs normal grill](/invisible-grill-vs-normal-grill).",
         ],
       },
     ],
@@ -2326,7 +3334,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "Instead of acting as a solid barrier, pleated mesh works as a permeable protective layer that lets fresh air enter while keeping insects, dust and allergens out.",
         ],
         items: [
-          "**Ultra-thin mesh material:** fine mesh fabric allows air to circulate ly",
+          "**Ultra-thin mesh material:** fine mesh fabric allows air to circulate freely",
           "**Permeable structure:** tiny openings let air pass through, unlike solid barriers",
           "**No heavy frame:** lightweight, flexible design does not obstruct airflow the way fixed screens or metal bars do",
         ],
@@ -2351,18 +3359,19 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Get breathable, insect-free pleated mesh",
         paragraphs: [
-          "Pleated mesh allows fresh air to circulate ly, keeps mosquitoes and insects out, reduces indoor heat by improving ventilation, and is easy to operate and maintain, perfect for doors, windows and balconies. Call Solution Sahab at 99711 43143 or send a photo through the [contact page](/contact-us) for expert [pleated mesh](/pleated-mesh) installation.",
+          "Pleated mesh allows fresh air to circulate freely, keeps mosquitoes and insects out, reduces indoor heat by improving ventilation, and is easy to operate and maintain, perfect for doors, windows and balconies. Call Solution Sahab at 99711 43143 or send a photo through the [contact page](/contact-us) for expert [pleated mesh](/pleated-mesh) installation.",
         ],
       },
     ],
   },
   {
     slug: "the-ultimate-guide-to-safety-in-your-high-rise-apartment",
-    seoTitle: "High-Rise Balcony Safety Checklist | Solution Sahab",
-    title: "Living High Up? A Balcony Safety Checklist for Apartments",
-    description: "Falls, fire exits, locks and emergency kits: a practical safety checklist for high-rise apartment families.",
+    seoTitle: "Balcony Safety for Kids: Checklist | Solution Sahab",
+    title: "Balcony Safety for Kids: A Checklist for High-Rise Flats",
+    description: "A practical balcony and window safety checklist for families with small children: gaps, furniture, doors, habits, and what a grill or net can do.",
     datePublished: "2025-02-28T06:30:00.000Z",
     dateLabel: "28 February 2025",
+    dateUpdated: "2026-12-30T06:30:00.000Z",
     image: {
       src: ASSETS.PHOTOS.INVISIBLE_GRILLS.FACADE,
       alt: "High-rise apartment balconies fitted with invisible grills",
@@ -2370,59 +3379,67 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedProductSlug: "invisible-grills",
     sections: [
       {
-        heading: "The biggest safety risks in high-rise apartments",
+        heading: "Look at the balcony from a child's height",
         paragraphs: [
-          "Living in a high-rise apartment offers breathtaking views, modern amenities and urban convenience, but it also brings unique safety challenges: accidental falls from balconies and windows, fire hazards from electrical malfunctions, home security threats like burglaries, and emergency evacuation difficulties.",
+          "Kneel on the balcony floor. From there you see what a two-year-old sees: a gap under the railing, a planter that makes a good step, a chair beside the wall. Most of the risks on a balcony are ordinary things in the wrong place, and many cost nothing to fix.",
         ],
       },
       {
-        heading: "Prevent balcony and window accidents with invisible grills",
+        heading: "What to do today",
         paragraphs: [
-          "One of the biggest risks in high-rise apartments is falling from balconies or windows, especially for children and pets. [Invisible grills](/invisible-grills) provide safety without obstructing the view: high-tensile SS316 stainless steel, rust-proof and weather-resistant, with an open, modern look.",
+          "None of this needs a contractor.",
         ],
         items: [
-          "Balconies: prevents accidental falls",
-          "Windows: ensures child and pet safety",
-          "Staircases: adds security without blocking views",
+          "Move chairs, tables, planters, buckets and boxes away from the railing and the windows",
+          "Check that the balcony door can be locked from inside, above a child's reach",
+          "Shift beds and study tables away from windows that open",
+          "Take toys off the balcony, so there is no reason to go out alone",
+          "Agree on one rule for the whole family: a child is never on the balcony without an adult, not even for a minute",
         ],
       },
       {
-        heading: "Fire safety precautions",
+        heading: "Gaps: the 4-inch test",
         paragraphs: [
-          "Fires in high-rise buildings can spread quickly through shared ventilation and electrical systems.",
+          "The [US Consumer Product Safety Commission](https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Urges-Families-to-Protect-Children-During-National-Window-Safety-Week) advises that windows around young children should open no more than 4 inches, and that furniture should be kept away from them. It also warns that insect screens are made to keep bugs out, not to keep children in.",
+          "Use the same measure on your railing. Check the space between the bars, the space below the bottom rail and any gap where the railing meets the wall. Horizontal bars deserve extra attention, because children climb them like a ladder.",
         ],
+      },
+      {
+        heading: "Grill, net or mesh",
+        paragraphs: [],
         items: [
-          "Install smoke detectors and test them regularly",
-          "Keep a fire extinguisher in accessible areas like the kitchen",
-          "Know emergency exits and practise evacuation drills",
-          "Avoid overloading electrical outlets to prevent short circuits",
-          "Always check that emergency staircases are not blocked; never use elevators in a fire",
+          "**Invisible grill:** made for fall safety. We suggest [2-inch spacing](/invisible-grills) for toddlers",
+          "**Pigeon net:** made for birds. Do not rely on it to hold a child. See [grill vs pigeon net](/invisible-grill-vs-pigeon-net)",
+          "**Mosquito mesh:** made for insects. It gives a child nothing to stop a fall",
+          "**Iron grill:** strong, but horizontal designs can be climbed, and a fixed grill can block an escape in a fire",
         ],
       },
       {
-        heading: "Strengthen home security",
-        paragraphs: [
-          "While high-rise buildings have security guards, extra measures give better protection.",
-        ],
+        heading: "Other places that get missed",
+        paragraphs: [],
         items: [
-          "Install smart locks and video doorbells for real-time monitoring",
-          "Use security cameras at entry points",
-          "Keep windows and balcony doors locked when not in use",
-          "Avoid sharing access codes or keys with strangers",
-          "Upgrade to motion-sensor lights and alarms to deter intruders",
+          "The utility balcony, where the washing machine and buckets become steps",
+          "The window at the landing of an internal staircase",
+          "The terrace, when guests are over and everyone assumes somebody else is watching",
+          "Grandparents' homes, where nothing has been child-proofed for years",
         ],
       },
       {
-        heading: "Emergency preparedness and child-pet safety",
+        heading: "Fire and escape",
         paragraphs: [
-          "Keep a first-aid kit with essential medications, flashlights and batteries, an emergency contact list for police, fire and hospitals, and backup food and water supplies. In earthquake-prone areas, secure heavy furniture to prevent tipping.",
-          "For children and pets: secure balconies and windows with invisible grills, keep hazardous materials out of reach, use safety locks on cabinets and doors, install child-proof window locks, and never leave children unsupervised near balconies.",
+          "Every barrier has to be opened or cut from inside when it matters. If you live on rent, see what is possible [without drilling](/balcony-safety-rented-flat-without-drilling). If you fit an invisible grill, keep the emergency cutter where every adult can find it and no child can reach it, and show each adult how to use it. Know your building's fire stairs, keep them clear, and never use the lift in a fire.",
         ],
       },
       {
-        heading: "Make your apartment safer with Solution Sahab",
+        heading: "As your child grows",
         paragraphs: [
-          "By installing invisible grills, following fire safety protocols, securing your home and preparing for emergencies, you can create a safe and stress- environment for your family. Contact Solution Sahab through the [contact page](/contact-us) for a consultation on [invisible grills](/invisible-grills) designed for maximum security and durability.",
+          "A crawling baby squeezes through gaps, a toddler climbs, and a six-year-old drags a chair across. Repeat this check every few months. The balcony may be the same, but the child is not.",
+        ],
+      },
+      {
+        heading: "If you want a second opinion",
+        paragraphs: [
+          "Send photos of the balcony and your child's age to **99711 43143**, or use the [contact page](/contact-us). We will tell you which gaps worry us, including the ones that only need furniture moved.",
         ],
       },
     ],
@@ -2608,7 +3625,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Advantages, operation and maintenance",
         paragraphs: [
           "Enhanced ventilation with pest protection, space-saving folding that occupies minimal space when not in use, stylish appearance, eco-friendly reduction of chemical repellents, and low maintenance for a long-term investment.",
-          "The pleated mesh runs on tracks and frames that fold it neatly when opened, with a smooth sliding mechanism and sturdy construction that prevents sagging. Frame colours, mesh materials and sizes can be customised, with extras like double-sided handles or magnetic seals. Dust regularly with a soft cloth or vacuum, avoid harsh chemicals, and lubricate tracks occasionally for smooth operation.",
+          "The pleated mesh runs on tracks and frames that fold it neatly when opened, with a smooth sliding mechanism and sturdy construction that prevents sagging. Frame colours, mesh materials and sizes can be customised, with extras like double-sided handles or magnetic seals. Dust regularly with a soft cloth or vacuum, avoid harsh chemicals, and keep the bottom track free of grit. Full steps are in [how to clean pleated mesh](/how-to-clean-pleated-mesh).",
           "Solution Sahab offers high-quality [pleated mesh](/pleated-mesh) systems with seamless installation and after-sales support. Call 99711 43143 or use the [contact page](/contact-us).",
         ],
       },
@@ -2618,7 +3635,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "barrier-free-mesh-dehradun",
     seoTitle: "Barrier-Free Mesh in Dehradun | Solution Sahab",
     title: "Barrier-free Mesh in Dehradun: Safety With Nothing to Trip On",
-    description: "Track- insect screens for Dehradun balconies and patios. Clear views, fresh mountain air, safe for kids and elders.",
+    description: "Track-free insect screens for Dehradun balconies and patios. Clear views, fresh mountain air, safe for kids and elders.",
     datePublished: "2025-09-01T06:30:00.000Z",
     dateLabel: "1 September 2025",
     image: {
@@ -2812,7 +3829,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "The specification we install",
         paragraphs: [
-          "Every cable is 316 marine-grade stainless steel (2.5 mm or 3.0 mm) with a twisted multi-strand core inside a UV-stabilised nylon casing, carrying more than 400 kgf of tensile capacity verified under NABL-certified static proof testing. Frames are 6063-T6 extruded aluminium in Charcoal, White, Bronze or Silver, fastened with Hilti or Fischer stainless bolts at 200 mm centres.",
+          "Every cable is 316 marine-grade stainless steel (2.5 mm or 3.0 mm) with a twisted multi-strand core inside a UV-stabilised nylon casing, carrying more than 400 kgf of tensile capacity. Frames are 6063-T6 extruded aluminium in Charcoal, White, Bronze or Silver, fastened with Hilti or Fischer stainless bolts at 200 mm centres.",
         ],
         items: [
           "**Spacing:** 50 mm (2-inch) for homes with young children, cats and birds; 75 mm (3-inch) for standard perimeters",
@@ -3042,7 +4059,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Specification and installation",
         paragraphs: [
-          "More than 400 kgf tensile capacity per run, verified under NABL-certified static proof testing; 50 mm (2-inch) pitch where children and pets are around, 75 mm (3-inch) for standard perimeters; Hilti or Fischer stainless anchoring at 200 mm centres; and a signed 5-Year Anti-Rust Warranty at handover.",
+          "More than 400 kgf tensile capacity per run; 50 mm (2-inch) pitch where children and pets are around, 75 mm (3-inch) for standard perimeters; Hilti or Fischer stainless anchoring at 200 mm centres; and a signed 5-Year Anti-Rust Warranty at handover.",
           "Certified technicians survey with Leica laser meters, CNC-cut profiles at our Nilothi facility, tension cables to a 110 Nm load, pull-test every run, and hand over the emergency cutter kit. Call 99711 43143 or use the [contact page](/contact-us) to book a measurement.",
         ],
       },
@@ -3069,7 +4086,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Specification and booking",
         paragraphs: [
-          "More than 400 kgf tensile capacity per run with NABL-certified verification, 50 mm (2-inch) pitch for homes with young children and pets, 6063-T6 aluminium frames in Charcoal, White, Bronze or Silver, Hilti or Fischer stainless anchoring, and a signed 5-Year Anti-Rust Warranty.",
+          "More than 400 kgf tensile capacity per run, 50 mm (2-inch) pitch for homes with young children and pets, 6063-T6 aluminium frames in Charcoal, White, Bronze or Silver, Hilti or Fischer stainless anchoring, and a signed 5-Year Anti-Rust Warranty.",
           "Send a balcony photo through the [contact page](/contact-us) or call 99711 43143. An engineer will measure, and [pleated mesh](/pleated-mesh) can be added for insect protection.",
         ],
       },
@@ -3105,11 +4122,12 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "invisible-grills-everything-you-need-to-know",
-    seoTitle: "Invisible Grills: The Complete Guide | Solution Sahab",
-    title: "Invisible Grills, Start to Finish: The Complete Primer",
-    description: "Materials, strength, fitting, safety and care in one read. Start here if you are comparing options.",
+    seoTitle: "Invisible Grill Guide for Homes | Solution Sahab",
+    title: "Invisible Grills: The Complete Guide for Homes",
+    description: "What an invisible grill does and does not do: children, cats, pigeons, theft, rust, society permission, fitting and care, answered in one place.",
     datePublished: "2025-06-10T06:30:00.000Z",
     dateLabel: "10 June 2025",
+    dateUpdated: "2026-12-30T06:30:00.000Z",
     image: {
       src: ASSETS.PHOTOS.INVISIBLE_GRILLS.CABLE_CLOSEUP,
       alt: "Invisible grill cables and fixing bar, close up",
@@ -3117,23 +4135,90 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedProductSlug: "invisible-grills",
     sections: [
       {
-        heading: "From niche upgrade to mainstream safety essential",
+        heading: "What an invisible grill is",
         paragraphs: [
-          "Over the last few years, invisible grills have moved from a niche architectural upgrade to a mainstream safety essential in modern Indian homes, particularly the high-rise apartments that define the Delhi-NCR skyline. Homeowners love the rare balance of uncompromised safety with sleek aesthetics: natural daylight, city vistas, and no heavy visual clutter from iron bars.",
-          "First-time buyers still ask the right questions: what are these near-transparent barriers made of, how much strength do slender stainless-steel cables offer, can they frustrate monkeys, protect toddlers, and deter intruders, and what about durability, corrosion, maintenance, installation time and price?",
+          "An invisible grill is a row of thin stainless steel cables stretched tightly between two aluminium tracks. The tracks are fixed to the ceiling, floor or parapet. From a few steps back the cables almost disappear, which is where the name comes from. If there is no ceiling above the opening, see [invisible grill without a roof](/invisible-grill-without-roof).",
+          "Its job is to stop falls. Much of the confusion comes from expecting it to do something else as well, so this guide sorts out what it can and cannot do.",
         ],
       },
       {
-        heading: "Materials, strength and safety",
-        paragraphs: [
-          "316 marine-grade stainless steel cables (2.5 mm or 3.0 mm) with a twisted multi-strand core, more than 400 kgf tensile capacity per run verified under NABL-certified testing, 50 mm (2-inch) pitch for homes with children and pets or 75 mm (3-inch) for standard perimeters, 6063-T6 aluminium frames in Charcoal, White, Bronze or Silver, and Hilti or Fischer stainless anchoring at 200 mm centres.",
-          "The cables read as almost nothing from inside the flat, so light and airflow stay; 316-grade alloy needs no repainting through monsoons, backed by a signed 5-Year Anti-Rust Warranty; and in emergencies the cables sever cleanly in about 15 seconds with the supplied cutter kit.",
+        heading: "What it does well, and what needs something else",
+        paragraphs: [],
+        items: [
+          "**Stops a child or pet falling:** yes, this is what it is for",
+          "**Keeps the view, light and breeze:** yes",
+          "**Keeps mosquitoes out:** no. Add [pleated mesh](/pleated-mesh) on the door or window behind it",
+          "**Keeps every pigeon out:** no. It makes landing harder, but only a net seals the opening. See [how to stop pigeons on a balcony](/how-to-stop-pigeons-on-balcony)",
+          "**Works like a lock:** no. A door that must lock needs [aluminium security mesh](/aluminum-mesh-partition)",
+          "**Keeps rain out:** no. Look at an [automatic weather screen](/automatic-weather-screen)",
         ],
       },
       {
-        heading: "Installation and booking",
+        heading: "Children and the gap between cables",
         paragraphs: [
-          "Certified technicians survey promptly with Leica laser meters, CNC-cut profiles at our Nilothi facility, tension cables to a 110 Nm load, and close with pull-tests, cutter shears and the warranty card. Read the full [invisible grills](/invisible-grills) guide, or send photos through the [contact page](/contact-us). Call 99711 43143 for a measurement.",
+          "We fit cables 2 inches or 3 inches apart. For comparison, the [US Consumer Product Safety Commission](https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Urges-Families-to-Protect-Children-During-National-Window-Safety-Week) advises that windows around young children should open no more than 4 inches.",
+          "For homes with a toddler we recommend 2 inches. Cables can be pushed apart a little, which a solid bar cannot, so the smaller gap leaves room for that. Our [balcony safety checklist](/the-ultimate-guide-to-safety-in-your-high-rise-apartment) covers the furniture and habits that matter just as much. If the railing itself is short, read [balcony railing too low](/balcony-railing-too-low).",
+        ],
+      },
+      {
+        heading: "Cats and dogs",
+        paragraphs: [
+          "A 2-inch gap suits most adult cats and dogs. Small kittens are the exception, because a gap that stops a grown cat may not stop them. We explain what to do in [balcony safety for cats](/balcony-safety-for-cats).",
+        ],
+      },
+      {
+        heading: "Strength, cutting and theft",
+        paragraphs: [
+          "Our cables are rated for more than 400 kgf. They can still be cut with the right tool, and that is deliberate: in a fire you may need to get out through the opening. On a high floor this rarely matters for theft. On a ground floor it does. Read [can invisible grills be cut](/can-invisible-grills-be-cut) before you choose one for a low window.",
+        ],
+      },
+      {
+        heading: "How it is fitted",
+        paragraphs: [
+          "An engineer measures the opening and checks that the concrete is sound. The tracks are cut to size, drilled into place and levelled. Then each cable is threaded and tightened one by one, and tested at the end. Clear the balcony before the team arrives, and keep children and pets in another room while the opening is being worked on.",
+        ],
+      },
+      {
+        heading: "Opening it, removing it, moving house",
+        paragraphs: [
+          "A standard invisible grill does not swing open like a window. If somebody needs to reach the outer side, for example to service an [AC outdoor unit](/ac-outdoor-unit-behind-balcony-grill), tell the engineer at the measuring visit so that the layout allows for it.",
+          "It can be removed later. The cables are released, the tracks are unscrewed, and the holes left by the anchors need filling. If you rent, get your landlord's written consent before anything is drilled. Our post on [balcony safety in a rented flat](/balcony-safety-rented-flat-without-drilling) has a message for the landlord.",
+        ],
+      },
+      {
+        heading: "Society permission",
+        paragraphs: [
+          "Many societies object to iron cages because they change how the building looks. Rules differ from one building to the next, so ask before you book. We have written a short [guide to society permission](/invisible-grill-society-permission), with a message you can send to your committee.",
+        ],
+      },
+      {
+        heading: "Care through the year",
+        paragraphs: [
+          "Wipe the cables with a damp cloth about once a month and look at the ends of the cables before and after the monsoon. If one feels looser than the rest, call the installer. Do not hang wet clothes, planters or swings on them. More in [do invisible grills rust](/are-invisible-grills-rust-proof).",
+        ],
+      },
+      {
+        heading: "Cost",
+        paragraphs: [
+          "The rate changes with your location, the spacing, the cable, the shape of the opening and how easy it is to reach. We give a written quote after measuring. [What decides the price](/invisible-grill-price-per-sq-ft) shows how to compare quotes.",
+        ],
+      },
+      {
+        heading: "Before you say yes to any installer",
+        paragraphs: [
+          "Get clear answers to these, from us or from anyone else:",
+        ],
+        items: [
+          "Which steel grade, cable thickness and spacing will be written on the bill?",
+          "What will the tracks be fixed into, and what happens if that surface is weak?",
+          "Who comes back if a cable loosens, and is that covered?",
+          "Is the emergency cutter included, and will you show us how to use it?",
+        ],
+      },
+      {
+        heading: "Ask us about your balcony",
+        paragraphs: [
+          "Send photos and rough sizes on WhatsApp to **99711 43143**, or use the [contact page](/contact-us). If an invisible grill is the wrong product for your problem, we will say so.",
         ],
       },
     ],
@@ -3188,7 +4273,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Specification and booking in Noida Extension",
         paragraphs: [
-          "More than 400 kgf tensile capacity per run with NABL-certified verification; 50 mm (2-inch) pitch for homes with young children, cats and birds; Hilti or Fischer stainless anchoring at 200 mm centres; under 15 mm deflection under 120 kg; and a signed 5-Year Anti-Rust Warranty with 15-second emergency wire cutting.",
+          "More than 400 kgf tensile capacity per run; 50 mm (2-inch) pitch for homes with young children, cats and birds; Hilti or Fischer stainless anchoring at 200 mm centres; under 15 mm deflection under 120 kg; and a signed 5-Year Anti-Rust Warranty with 15-second emergency wire cutting.",
           "Our teams cover Noida Extension, the Expressway and Sector 150 with a measurement. Call 99711 43143 or send balcony photos through the [contact page](/contact-us); [pleated mesh](/pleated-mesh) can be added on the same visit.",
         ],
       },
@@ -3216,7 +4301,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Specification and booking",
         paragraphs: [
-          "2.5 mm or 3.0 mm cables with more than 400 kgf tensile capacity, NABL-certified verification, 50 mm (2-inch) child-safe pitch, AkzoNobel powder coating in Charcoal, White, Bronze or Silver, and a signed 5-Year Anti-Rust Warranty.",
+          "2.5 mm or 3.0 mm cables with more than 400 kgf tensile capacity, 50 mm (2-inch) child-safe pitch, AkzoNobel powder coating in Charcoal, White, Bronze or Silver, and a signed 5-Year Anti-Rust Warranty.",
           "Call 99711 43143 or send photos through the [contact page](/contact-us) for a measurement in Mayur Vihar and nearby East Delhi.",
         ],
       },
@@ -3226,9 +4311,10 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "invisible-grill-in-noida",
     seoTitle: "Invisible Grills in Noida | Solution Sahab",
     title: "Invisible Grills in Noida: Homes and Workplaces",
-    description: "High-tensile cable grills across Noida for balconies, windows, stairs and terraces. Measured .",
+    description: "Which openings in a Noida flat or office need an invisible grill, which need something else, and what to decide before you call an installer.",
     datePublished: "2026-07-31T18:27:32.000Z",
     dateLabel: "31 July 2026",
+    dateUpdated: "2026-12-30T06:30:00.000Z",
     image: {
       src: ASSETS.HERO_IMAGE_PRODUCT_INVISIBLE_GRILLS,
       alt: "Noida apartment balcony with a cable grill",
@@ -3236,23 +4322,49 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedProductSlug: "invisible-grills",
     sections: [
       {
-        heading: "What are invisible grills",
+        heading: "Start with the opening, not the product",
         paragraphs: [
-          "Invisible grills are the modern solution for homeowners who prioritise safety without compromising aesthetics. Sleek and minimalist, they blend with contemporary architecture while giving robust security and unobstructed views, for both residential and commercial properties.",
-          "Beyond looks, they are durable, need minimal maintenance, and protect against accidental falls or break-ins, a must-have safety feature for high-rise apartments and commercial buildings.",
+          "It is tempting to order a grill for the whole flat. Most homes do not need that. Walk through the rooms once and ask what could go wrong at each opening. The answer is different for a balcony, a bathroom window and a staircase.",
         ],
       },
       {
-        heading: "Why choose invisible grills in Noida",
-        paragraphs: [
-          "High-tensile stainless steel wires withstand significant force, ideal for families with children or pets. Unlike traditional grills they preserve panoramic views, complement contemporary architecture with customisable options, and resist corrosion indoors and outdoors.",
+        heading: "A walk through a typical flat",
+        paragraphs: [],
+        items: [
+          "**Main balcony:** the first priority. An [invisible grill](/invisible-grills) from the railing to the ceiling, or from floor to ceiling if the railing has gaps a child could use",
+          "**Utility balcony:** often forgotten. Buckets, a washing machine and stacked boxes all become steps for a child",
+          "**Bedroom windows:** worth covering when a bed or a study table sits underneath",
+          "**Kitchen and bathroom windows:** usually small and high. Mosquito mesh is often enough",
+          "**Internal stairs in a duplex:** the open side of the landing can take the same cable system",
+          "**Main door:** a grill is the wrong product here. Use [aluminium security mesh](/aluminum-mesh-partition), which locks",
         ],
       },
       {
-        heading: "Solution Sahab specification and installation",
+        heading: "Offices, clinics and schools",
         paragraphs: [
-          "High-grade aluminium alloy and stainless steel to international standards for tensile strength; ISO-9001:2015 laboratory tested for strength, durability and environmental resistance; tamper-proof, heat-resistant wires for homes with children and pets; custom sizes with hassle-free expert installation; and rust-free, low-maintenance materials.",
-          "We install on balconies, windows, staircases, terraces, fences and partitions across Noida. Call 99711 43143 or use the [contact page](/contact-us). Full details are on the [invisible grills](/invisible-grills) page.",
+          "In a workplace the risk is a visitor who does not know the building. Look at corridor openings, terrace edges and low windows in waiting areas. We have separate pages for [schools](/invisible-grills-for-schools) and [hospitals](/invisible-grills-for-hospitals), where evacuation rules have to be planned along with the grill.",
+        ],
+      },
+      {
+        heading: "Decisions to make before the visit",
+        paragraphs: [],
+        items: [
+          "Who are you protecting? A toddler or a cat means 2-inch spacing",
+          "Are pigeons part of the problem? A grill will not seal them out. Read [how to stop pigeons on a balcony](/how-to-stop-pigeons-on-balcony)",
+          "Do you dry clothes there? Plan a [ceiling cloth hanger](/ceiling-cloth-hanger), because the cables should not carry weight",
+          "Does your society have rules for the outside of the building?",
+        ],
+      },
+      {
+        heading: "Specification",
+        paragraphs: [
+          "Stainless steel cables of 2.5 mm or 3 mm, coated in clear nylon, are held in aluminium tracks and rated for more than 400 kgf each. We hand over an emergency cutter and a signed 5-year anti-rust warranty card.",
+        ],
+      },
+      {
+        heading: "Book a measurement in Noida",
+        paragraphs: [
+          "WhatsApp a photo of each opening to **99711 43143**, or use the [contact page](/contact-us). If you live further out, see our post on [Greater Noida West](/invisible-grill-in-greater-noida-west).",
         ],
       },
     ],
@@ -3261,9 +4373,10 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "invisible-grill-in-gurugram",
     seoTitle: "Invisible Grill in Gurugram | Solution Sahab",
     title: "Invisible Grill in Gurugram: Flats, Floors and Offices",
-    description: "Cable grill fitting across Gurgaon: DLF phases, Golf Course Road, Sohna Road and new sectors.",
+    description: "High-rise flat, builder floor or office in Gurugram: how the right balcony protection changes with the floor you are on, and what to ask.",
     datePublished: "2026-07-31T18:27:32.000Z",
     dateLabel: "31 July 2026",
+    dateUpdated: "2026-12-30T06:30:00.000Z",
     image: {
       src: ASSETS.PHOTOS.INVISIBLE_GRILLS.EVENING_BALCONY,
       alt: "Apartment balcony fitted with invisible grill cables at dusk",
@@ -3271,23 +4384,48 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedProductSlug: "invisible-grills",
     sections: [
       {
-        heading: "What are invisible grills",
+        heading: "Your floor decides what you need",
         paragraphs: [
-          "Invisible grills are the modern solution for homeowners who prioritise safety without compromising aesthetics. Sleek and minimalist, they blend with contemporary architecture while giving robust security and unobstructed views, for both residential and commercial properties in Gurugram.",
-          "Beyond looks, they are durable, need minimal maintenance, and protect against accidental falls or break-ins, a must-have safety feature for high-rise apartments and commercial buildings.",
+          "Gurugram has tall condominium towers and low builder floors on the same road, and they do not have the same problem. On the fifteenth floor the danger is a fall. On the first floor it may be somebody climbing in. One product cannot be the best answer to both.",
         ],
       },
       {
-        heading: "Why choose invisible grills in Gurugram",
+        heading: "High-rise flats",
         paragraphs: [
-          "High-tensile stainless steel wires withstand significant force, ideal for families with children or pets. Unlike traditional grills they preserve panoramic views, complement contemporary architecture with customisable options, and resist corrosion indoors and outdoors.",
+          "Fall safety comes first, and most owners do not want to lose the view they paid for. This is where an [invisible grill](/invisible-grills) fits best. Choose 2-inch spacing if there are small children or cats at home, and cover the utility balcony as well as the main one.",
         ],
       },
       {
-        heading: "Solution Sahab specification and installation",
+        heading: "Builder floors",
+        paragraphs: [],
+        items: [
+          "**Ground and first floor:** think about entry before the view. A lockable [aluminium security mesh](/aluminum-mesh-partition) door or window is a stronger choice, and it keeps insects out too. Our post on [cutting and theft](/can-invisible-grills-be-cut) explains why",
+          "**Middle floors:** an invisible grill on the balcony, with mesh on the doors behind it",
+          "**Top floor with a terrace:** the parapet is often lower than it should be for children. Cables above the parapet add height without closing the terrace",
+        ],
+      },
+      {
+        heading: "Monkeys on terraces and balconies",
         paragraphs: [
-          "High-grade aluminium alloy and stainless steel to international standards for tensile strength; ISO-9001:2015 laboratory tested for strength, durability and environmental resistance; tamper-proof, heat-resistant wires for homes with children and pets; custom sizes with hassle-free expert installation; and rust-free, low-maintenance materials.",
-          "We install on balconies, windows, staircases, terraces, fences and partitions across Gurgaon, including DLF phases, Golf Course Road and Sohna Road. Call 99711 43143 or use the [contact page](/contact-us). Full details are on the [invisible grills](/invisible-grills) page.",
+          "Some colonies have regular visits from monkeys. Cables at 2 inches stop an adult monkey getting through, but they do nothing about the reason it came. Keep food, fruit peels and open bins away from the balcony. We cover terraces in our [rooftop grill post](/invisible-grill-for-rooftop-in-delhi-ncr-or-rooftop-safety-grill-by-solution-sahab).",
+        ],
+      },
+      {
+        heading: "Offices and shops",
+        paragraphs: [
+          "For office balconies, atriums and stairwells, ask the facilities team two things before we measure: which openings are part of the fire escape plan, and who will keep the emergency cutter. Those answers decide where cables can go.",
+        ],
+      },
+      {
+        heading: "Areas we cover",
+        paragraphs: [
+          "We work across Gurugram, including the DLF phases, Golf Course Road and Sohna Road. There are separate posts for [Golf Course Extension Road](/invisible-grills-in-golf-course-extension-road-gurgaon), if you already live in the flat, and [Dwarka Expressway](/invisible-grill-in-dwarka-expressway-gurgaon), if you have just got possession.",
+        ],
+      },
+      {
+        heading: "Next step",
+        paragraphs: [
+          "Tell us your floor, who lives at home and what worries you. Send it with photos to **99711 43143** or through the [contact page](/contact-us), and we will suggest the right product for each opening.",
         ],
       },
     ],
@@ -3315,7 +4453,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Why Delhi chooses invisible grills",
         paragraphs: [
           "Enhanced safety from high-tensile stainless steel wires that withstand heavy impact, ideal for families with kids or pets. Unobstructed panoramic views unlike bulky traditional grills, perfect for high-rises and luxury homes. Corrosion and weather resistance for long-lasting indoor and outdoor performance.",
-          "Solution Sahab grills use high-grade stainless steel and aluminium alloy to international safety standards, tested and certified by ISO 9001:2015-approved laboratories, with tamper-proof, heat-resistant wires, unobstructed views, tailor-made hassle-free installation, and minimal upkeep.",
+          "Solution Sahab grills use high-grade stainless steel and aluminium alloy to international safety standards, with tamper-proof, heat-resistant wires, unobstructed views, tailor-made hassle-free installation, and minimal upkeep.",
         ],
       },
       {
@@ -3329,7 +4467,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "pleated-mesh-in-noida",
     seoTitle: "Pleated Mosquito Mesh in Noida | Solution Sahab",
-    title: "Pleated Mesh in Noida: Prime Series, Roller and Barrier-",
+    title: "Pleated Mesh in Noida: Prime Series, Roller and Barrier-free",
     description: "The three pleated systems for Noida windows, doors and balconies, and which opening suits each.",
     datePublished: "2026-07-31T18:27:32.000Z",
     dateLabel: "31 July 2026",
@@ -3386,6 +4524,15 @@ export const BLOG_POSTS: BlogPost[] = [
   },
 ];
 
+export function getPublishedPosts(): BlogPost[] {
+  return BLOG_POSTS.filter((post) => isPublished(post));
+}
+
+export function unlinkHiddenPosts(text: string): string {
+  const hiddenSlugs = new Set(BLOG_POSTS.filter((post) => !isPublished(post)).map((post) => post.slug));
+  return unlinkSlugs(text, hiddenSlugs);
+}
+
 export const WORDS_PER_MINUTE = 200;
 
 export function getReadingMinutes(post: BlogPost): number {
@@ -3407,6 +4554,21 @@ export function getReadTime(post: BlogPost): string {
   return `${getReadingMinutes(post)} min read`;
 }
 
+export function getLastChanged(post: BlogPost): string {
+  return post.dateUpdated ?? post.datePublished;
+}
+
+const POST_DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Asia/Kolkata",
+});
+
+export function formatPostDate(isoDate: string): string {
+  return POST_DATE_FORMAT.format(new Date(isoDate));
+}
+
 export const BRAND_SUFFIX = " | Solution Sahab";
 
 export function withBrand(title: string): string {
@@ -3414,20 +4576,17 @@ export function withBrand(title: string): string {
 }
 
 export function getBlogPost(slug: string): BlogPost | undefined {
-  return BLOG_POSTS.find((post) => post.slug === slug);
+  return getPublishedPosts().find((post) => post.slug === slug);
 }
 
 export function getRelatedPosts(slug: string, limit = 3): BlogPost[] {
-  const current = getBlogPost(slug);
-  const rest = BLOG_POSTS.filter((post) => post.slug !== slug);
-  if (!current) return rest.slice(0, limit);
-  const sameProduct = rest.filter(
-    (post) => post.relatedProductSlug === current.relatedProductSlug
-  );
-  const others = rest.filter(
-    (post) => post.relatedProductSlug !== current.relatedProductSlug
-  );
-  return [...sameProduct, ...others].slice(0, limit);
+  const posts = getPublishedPosts();
+  const position = posts.findIndex((post) => post.slug === slug);
+  const productSlug = posts[position]?.relatedProductSlug;
+  const othersFromHere = [...posts.slice(position + 1), ...posts.slice(0, Math.max(position, 0))];
+  const sameProduct = othersFromHere.filter((post) => post.relatedProductSlug === productSlug);
+  const otherProducts = othersFromHere.filter((post) => post.relatedProductSlug !== productSlug);
+  return [...sameProduct, ...otherProducts].slice(0, limit);
 }
 
 export const POST_CATEGORY: Record<string, string> = {
@@ -3443,14 +4602,13 @@ export function getPostCategory(post: BlogPost): string {
 
 export function getCategories(): string[] {
   const seen: string[] = [];
-  for (const post of BLOG_POSTS) {
+  for (const post of getPublishedPosts()) {
     const cat = getPostCategory(post);
     if (!seen.includes(cat)) seen.push(cat);
   }
   return seen;
 }
 
-/** Verified copy for the standalone /invisible-grills page (not in PRODUCT_DETAILS) */
 export interface ProductLink {
   name: string;
   href: string;

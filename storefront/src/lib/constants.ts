@@ -1,15 +1,8 @@
-// File: src/lib/constants.ts
-// Central constants for Solution Sahab: asset paths and contact details.
-// Secrets and CRM settings live in .env (see src/lib/crm.ts), never here.
-
 export const ASSETS = {
-  // Brand Logo (local file)
   LOGO_LOCAL: "/images/logo.png",
 
-  // Hero Banners
   HERO_IMAGE_HOME: "/images/hero/hero-home.jpg",
   HERO_IMAGE_PRODUCT_INVISIBLE_GRILLS: "/images/products/invisible-grills/hero-balcony-view.webp",
-  // Home hero slides only; product pages and cards keep the PRODUCTS.* images
   HERO_IMAGE_HOME_INVISIBLE_GRILLS: "/images/hero/hero-invisible-grills-v3.webp",
   HERO_IMAGE_HOME_PLEATED_MESH: "/images/hero/hero-pleated-mesh-v3.webp",
   HERO_IMAGE_HOME_HONEYCOMB: "/images/hero/hero-honeycomb-partition-v3.webp",
@@ -18,7 +11,6 @@ export const ASSETS = {
   HERO_IMAGE_HOME_SKYLIGHT: "/images/hero/hero-skylight-v3.webp",
   HERO_IMAGE_HOME_RETRACTABLE_ROOF: "/images/hero/hero-retractable-roof-v5.webp",
 
-  // Product Catalog Images
   PRODUCTS: {
     INVISIBLE_GRILLS: "/images/products/invisible-grills/hero-balcony-view.webp",
     PLEATED_MOSQUITO_MESH: "/images/products/pleated-mesh.jpg",
@@ -29,7 +21,6 @@ export const ASSETS = {
     SKYLIGHT: "/images/products/skylight.jpg",
   },
 
-  // Real installation photos (4:3) used on product and use-case pages
   PHOTOS: {
     INVISIBLE_GRILLS: {
       HERO: "/images/products/invisible-grills/hero-balcony-view.webp",
@@ -89,7 +80,6 @@ export const ASSETS = {
     },
   },
 
-  // Architectural Typologies Images
   TYPOLOGIES: {
     HIGH_RISE: "/images/typologies/high-rise.jpg",
     FRENCH_WINDOWS: "/images/typologies/french-windows.jpg",
@@ -97,7 +87,6 @@ export const ASSETS = {
     TERRACE_OPENINGS: "/images/typologies/terrace-openings.jpg",
   },
 
-  // Project Gallery Images
   GALLERY: {
     GURGAON_HIGHRISE: "/images/gallery/gurgaon-highrise.jpg",
     TRADE_FAIR_EXPO: "/images/gallery/trade-fair-expo.jpg",
@@ -109,11 +98,10 @@ export const ASSETS = {
     EXHIBITION_STALL: "/images/gallery/exhibition-stall.webp",
   },
 
-  // Official Certifications
   CERTIFICATES: {
     ISO_9001: "/images/certificates/iso-9001-certificate.jpg",
-    NABL_TENSILE: "/images/certificates/nabl-tensile-test-report.jpg",
-    METALLURGY: "/images/certificates/metallurgy-compliance-certificate.jpg",
+    CABLE_COMPOSITION: "/images/certificates/nabl-tensile-test-report.jpg",
+    ALUMINIUM_ALLOY: "/images/certificates/metallurgy-compliance-certificate.jpg",
   },
 };
 
@@ -135,13 +123,4 @@ export const CONTACT_INFO = {
   HEAD_OFFICE:
     "35, Kh.No.-7/8, Road No. 5, Shri Ram Colony, Nilothi Extn. Nangloi, New Delhi-110041",
   BRANCH_OFFICE: "B- 45 first floor indra enclave near ignou university new delhi - 110068",
-  SERVED_CITIES: [
-    "Delhi",
-    "New Delhi",
-    "Gurugram",
-    "Noida",
-    "Greater Noida",
-    "Faridabad",
-    "Ghaziabad",
-  ],
 };

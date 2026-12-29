@@ -1,9 +1,7 @@
 "use client";
-// WebMCP (webmachinelearning.github.io/webmcp): read-only tools an in-browser AI agent can call.
-// The API is experimental, so nothing happens in browsers without it. Booking stays a declarative
-// form tool (BookingSection.tsx) so the visitor still presses the submit button.
 import { useEffect } from "react";
 import { CONTACT_INFO } from "@/lib/constants";
+import { FACTS } from "@/lib/facts";
 import { PRODUCT_LINKS } from "@/lib/site-links";
 
 const SITE = "https://solutionsahab.com";
@@ -26,7 +24,7 @@ const TOOLS = [
   {
     name: "get_contact_details",
     description:
-      "Solution Sahab's phone numbers, WhatsApp, email, office addresses, opening hours and the Delhi NCR cities served.",
+      "Solution Sahab's phone numbers, WhatsApp, email, office addresses, opening hours and service area.",
     data: {
       phones: [
         CONTACT_INFO.PHONE_PRIMARY,
@@ -39,7 +37,7 @@ const TOOLS = [
       headOffice: CONTACT_INFO.HEAD_OFFICE,
       branchOffice: CONTACT_INFO.BRANCH_OFFICE,
       openingHours: "Every day, 09:00 to 20:00",
-      citiesServed: CONTACT_INFO.SERVED_CITIES,
+      serviceArea: FACTS.serviceAreaLabel,
       bookSiteVisit: `${SITE}/#booking-form`,
     },
   },
@@ -57,7 +55,6 @@ const TOOLS = [
 
 export function WebMcpTools() {
   useEffect(() => {
-    // The current spec puts it on document; early builds used navigator.
     const modelContext = ((document as { modelContext?: ModelContextLike }).modelContext ??
       (navigator as { modelContext?: ModelContextLike }).modelContext);
     if (typeof modelContext?.registerTool !== "function") return;
@@ -78,17 +75,14 @@ export function WebMcpTools() {
           ),
         ).catch(() => {});
       } catch {
-        // Already registered or API shape changed: the page works the same without it.
       }
     }
     return () => {
       controller.abort();
-      // Early builds had no signal option, only unregisterTool.
       for (const tool of TOOLS) {
         try {
           modelContext.unregisterTool?.(tool.name);
         } catch {
-          // Already removed by the abort.
         }
       }
     };

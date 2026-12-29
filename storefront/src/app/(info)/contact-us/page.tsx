@@ -1,4 +1,3 @@
-// File: src/app/(info)/contact-us/page.tsx
 import type { Metadata } from "next";
 import { InfoPage } from "@/components/common/InfoPage";
 import { PageHero } from "@/components/common/PageHero";
@@ -12,7 +11,7 @@ import Link from "next/link";
 import { Carousel } from "@/components/common/Carousel";
 
 const DESCRIPTION =
-  "Contact Solution Sahab for invisible grills, pleated mesh and honeycomb mesh. Call +91 9971-143-143 or send your details for a site visit across Delhi NCR.";
+  "Contact Solution Sahab for invisible grills, pleated mesh and honeycomb mesh. Call +91 9971-143-143 or send your details for a site visit. We work across India, based in Delhi NCR.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/contact-us",
@@ -140,7 +139,6 @@ export default function ContactUsPage() {
             </p>
           </div>
 
-          {/* One-row swipe carousel (CSS scroll-snap): phones peek the next card, desktop shows all 4 */}
           <Carousel label="Our partners" className="flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 scroll-px-5 sm:mx-0 sm:px-0 sm:scroll-px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {CONTACT_DATA.partners.map((partner) => (
               <div

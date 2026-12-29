@@ -1,6 +1,4 @@
-// Markdown versions of product and blog pages for AI agents (Accept: text/markdown, see src/proxy.ts).
-// Built from the same data the HTML pages render, so no claim appears here that isn't on the page.
-import { BLOG_POSTS, type BlogPost } from "@/lib/blog";
+import { BLOG_POSTS, formatPostDate, getBlogPost, unlinkHiddenPosts, type BlogPost } from "@/lib/blog";
 import { CITY_PAGES } from "@/lib/city-pages";
 import { CONTACT_INFO } from "@/lib/constants";
 import { PRODUCT_CONFIGS, type ProductPageConfig } from "@/lib/product-page-configs";
@@ -13,19 +11,16 @@ const PAGES = new Map<string, ProductPageConfig>(
     (config) => [config.slug, config],
   ),
 );
-const POSTS = new Map<string, BlogPost>(BLOG_POSTS.map((post) => [post.slug, post]));
 
-export const MARKDOWN_SLUGS = [...PAGES.keys(), ...POSTS.keys()];
+export const MARKDOWN_SLUGS = [...PAGES.keys(), ...BLOG_POSTS.map((post) => post.slug)];
 
-/** Where the Markdown version of a page lives, or undefined if the page has none. */
 export function markdownPathFor(pathname: string): string | undefined {
   if (pathname === "/") return "/home.md";
   const slug = pathname.replace(/^\/+|\/+$/g, "");
-  return PAGES.has(slug) || POSTS.has(slug) ? `/md/${slug}` : undefined;
+  return PAGES.has(slug) || getBlogPost(slug) ? `/md/${slug}` : undefined;
 }
 
-// Site-relative links like [Pleated mesh](/pleated-mesh) become absolute for agents.
-const absolute = (text: string) => text.replace(/\]\(\//g, `](${SITE}/`);
+const absolute = (text: string) => unlinkHiddenPosts(text).replace(/\]\(\//g, `](${SITE}/`);
 
 const contactFooter = (path: string) =>
   [
@@ -66,10 +61,11 @@ function productMarkdown(c: ProductPageConfig): string {
 }
 
 function postMarkdown(p: BlogPost): string {
-  const out = [`# ${p.title}`, `Published ${p.dateLabel} by Solution Sahab.`, p.description];
+  const updated = p.dateUpdated ? ` Updated on ${formatPostDate(p.dateUpdated)}.` : "";
+  const out = [`# ${p.title}`, `Published ${p.dateLabel} by Solution Sahab.${updated}`, p.description];
   for (const s of p.sections) {
     out.push(`## ${s.heading}`, ...s.paragraphs.map(absolute));
-    if (s.items?.length) out.push(s.items.map((i) => `- ${absolute(i)}`).join("\n"));
+    if (s.items?.length) out.push(s.items.map((item, index) => `${s.ordered ? `${index + 1}.` : "-"} ${absolute(item)}`).join("\n"));
   }
   out.push(contactFooter(p.slug));
   return out.join("\n\n") + "\n";
@@ -78,6 +74,6 @@ function postMarkdown(p: BlogPost): string {
 export function pageMarkdown(slug: string): string | undefined {
   const page = PAGES.get(slug);
   if (page) return productMarkdown(page);
-  const post = POSTS.get(slug);
+  const post = getBlogPost(slug);
   return post && postMarkdown(post);
 }

@@ -1,6 +1,3 @@
-// File: src/components/product/common/ProductPageView.tsx
-// Shared layout and metadata for every product page: /<product>, /invisible-grills-for-<building>
-// and the /<product>/<city> landing pages. Each page's differences live in its config.
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -51,7 +48,6 @@ export function buildProductMetadata(config: ProductPageConfig): Metadata {
   };
 }
 
-/** children: extra sections shown between applications and the FAQ */
 export function ProductPageView({ config, children }: { config: ProductPageConfig; children?: ReactNode }) {
   return (
     <>
@@ -66,7 +62,7 @@ export function ProductPageView({ config, children }: { config: ProductPageConfi
         parentCrumb={config.hero.parentCrumb}
         areaServed={config.areaServed}
       />
-      <Header serviceArea={config.areaServed?.[0]} />
+      <Header cityServed={config.areaServed?.[0]} />
       <main id="main-content" className="w-full pt-[87px] sm:pt-[108px] bg-white min-h-screen">
         <ProductHeroSection {...config.hero} />
         <ProductOverviewSection {...config.overview} />
@@ -93,7 +89,6 @@ interface CityRouteProps {
   params: Promise<{ city: string }>;
 }
 
-/** Route exports for /<product>/[city]. Each route file still declares dynamicParams itself. */
 export function cityRoute(product: string) {
   const find = async ({ params }: CityRouteProps) => CITY_PAGES[`${product}/${(await params).city}`];
   return {

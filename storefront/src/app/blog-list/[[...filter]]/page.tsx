@@ -1,4 +1,3 @@
-// File: src/app/blog-list/[[...filter]]/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,30 +10,27 @@ import {
   BLOG_POSTS,
   getCategories,
   getPostCategory,
+  getPublishedPosts,
+  type BlogPost,
 } from "@/lib/blog";
 
 const DESCRIPTION =
   "Job stories, guides and straight answers on invisible grills, pleated mosquito mesh and balcony safety across Delhi NCR.";
 
-
 const PER_PAGE = 9;
 
-// Every category/page combination is prebuilt; anything else 404s.
 export const dynamicParams = false;
+export const revalidate = 3600;
 
-function postsFor(cat: string) {
-  return cat === "All"
-    ? BLOG_POSTS
-    : BLOG_POSTS.filter((post) => getPostCategory(post) === cat);
+function postsIn(cat: string, posts: BlogPost[]) {
+  return cat === "All" ? posts : posts.filter((post) => getPostCategory(post) === cat);
 }
 
-// Page 1 of "All" also holds the featured post, so it shows one extra.
-function pageCountFor(cat: string) {
-  const extra = cat === "All" ? 1 : 0;
-  return Math.max(1, Math.ceil((postsFor(cat).length - extra) / PER_PAGE));
+function pageCountFor(cat: string, posts: BlogPost[]) {
+  const featuredCount = cat === "All" ? 1 : 0;
+  return Math.max(1, Math.ceil((postsIn(cat, posts).length - featuredCount) / PER_PAGE));
 }
 
-/** /blog-list, /blog-list/mesh, /blog-list/mesh/2, /blog-list/all/2 */
 function pageHref(page: number, cat: string) {
   const slug = cat.toLowerCase();
   if (page === 1) return cat === "All" ? "/blog-list" : `/blog-list/${slug}`;
@@ -43,7 +39,7 @@ function pageHref(page: number, cat: string) {
 
 export function generateStaticParams() {
   return ["All", ...getCategories()].flatMap((cat) =>
-    Array.from({ length: pageCountFor(cat) }, (_, i) => ({
+    Array.from({ length: pageCountFor(cat, BLOG_POSTS) }, (_, i) => ({
       filter: pageHref(i + 1, cat).split("/").slice(2),
     }))
   );
@@ -58,10 +54,13 @@ function resolveFilter(filter: string[] = []) {
     ["All", ...getCategories()].find(
       (cat) => cat.toLowerCase() === (filter[0] ?? "all")
     ) ?? notFound();
-  return { activeCat, page: Number(filter[1] ?? "1") };
+  const posts = getPublishedPosts();
+  const page = Number(filter[1] ?? "1");
+  const pageCount = pageCountFor(activeCat, posts);
+  if (page > pageCount) notFound();
+  return { activeCat, page, pageCount, filtered: postsIn(activeCat, posts) };
 }
 
-// Each category/page is its own canonical URL with its own title, so Google indexes them separately.
 export async function generateMetadata({
   params,
 }: BlogListProps): Promise<Metadata> {
@@ -90,9 +89,7 @@ export async function generateMetadata({
 }
 
 export default async function BlogListPage({ params }: BlogListProps) {
-  const { activeCat, page } = resolveFilter((await params).filter);
-  const filtered = postsFor(activeCat);
-  const pageCount = pageCountFor(activeCat);
+  const { activeCat, page, pageCount, filtered } = resolveFilter((await params).filter);
   const [featured, ...rest] = filtered;
   const showFeatured = activeCat === "All" && page === 1;
   const gridPosts =
